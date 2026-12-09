@@ -26,25 +26,25 @@ roms:
     android: 17
     version: "24.0"
     status: active
-    date: 2026-11-25
-    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/lineage-24.0-20261125-UNOFFICIAL-cypfq.zip
-    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261125-UNOFFICIAL-cypfq
-    sha256: "b977915b838170a6910b48cf7eb560f1e594d7cf1c0dc772712688c6af61e0f5"
-    filesize: "1.72 GB"
-    security_patch: November 2026
+    date: 2026-12-09
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/lineage-24.0-20261209-UNOFFICIAL-cypfq.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261209-UNOFFICIAL-cypfq
+    sha256: "b3b340aa879522bd24fb907f8a6e7723c069107a518e035e9a487cc8603e1550"
+    filesize: "1.50 GB"
+    security_patch: December 2026
     gapps: true
     forum: https://xdaforums.com/t/rom-17-unofficial-lineageos-24-0-for-moto-g51-5g-cypfq.4810100/
     files:
       - name: boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/boot.img
       - name: dtbo.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/dtbo.img
       - name: vbmeta.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/vbmeta.img
       - name: vbmeta_system.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/vbmeta_system.img
       - name: vendor_boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261125-UNOFFICIAL-cypfq/vendor_boot.img
-    notes: "First test build: initial LineageOS 24.0 build with November 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302 and EROFS filesystem. Moto Camera 4 built from prebuilt source."
-    notes_es: "Primera build de prueba: build inicial de LineageOS 24.0 con parche de seguridad de noviembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302 y sistema de archivos EROFS. Moto Camera 4 compilada desde prebuilts."
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-cypfq/vendor_boot.img
+    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302 and ext4 filesystem. Also reworked SurfaceFlinger props, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
+    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302 y sistema de archivos ext4. Además props de SurfaceFlinger reorganizadas, partición odm, ajustes de dalvik heap y LMKD según la RAM y Moto Camera 4 compilada desde prebuilts."
 ---
