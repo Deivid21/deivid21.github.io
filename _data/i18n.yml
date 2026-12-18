@@ -5,6 +5,11 @@ en:
   nav_devices: Devices
   nav_guides: Guides
   nav_donate: Donate
+  nav_legal: Legal
+  menu: Menu
+  menu_close: Close menu
+  menu_projects: Projects
+  menu_community: Community
   donate_title: Support my work
   donate_lead: Every build, device tree and guide here is made in my free time. If my work helps you, consider supporting it so I can keep maintaining more devices.
   donate_github_desc: Sponsor monthly or make a one-time contribution through GitHub.
@@ -96,6 +101,11 @@ es:
   nav_devices: Dispositivos
   nav_guides: Guías
   nav_donate: Donar
+  nav_legal: Legal
+  menu: Menú
+  menu_close: Cerrar menú
+  menu_projects: Proyectos
+  menu_community: Comunidad
   donate_title: Apoya mi trabajo
   donate_lead: Cada build, árbol de dispositivo y guía de este sitio lo hago en mi tiempo libre. Si mi trabajo te sirve, considera apoyarlo para seguir manteniendo más dispositivos.
   donate_github_desc: Patrocina mensualmente o haz un aporte único a través de GitHub.

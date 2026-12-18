@@ -44,6 +44,7 @@ function applyLang(lang, remember = true) {
   // Interface strings from _data/i18n.yml
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => { const l = t(el.dataset.i18nLabel); el.title = l; el.setAttribute('aria-label', l); });
 
   // Per-item translations: data-es="…" (titles, notes, descriptions)
   document.querySelectorAll('[data-es]').forEach(el => {
@@ -650,6 +651,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
     btn.innerHTML = icon;
     btn.title = t('copy_section_link');
     btn.setAttribute('aria-label', t('copy_section_link'));
+    btn.dataset.i18nLabel = 'copy_section_link';
     btn.addEventListener('click', () => {
       history.replaceState(null, '', '#' + h.id);
       const url = location.origin + location.pathname + '#' + h.id;
@@ -659,3 +661,31 @@ document.querySelectorAll('pre.code').forEach(pre => {
     h.appendChild(btn);
   });
 })();
+
+// ── Side menu: opens from the right ─────────────────────
+(() => {
+  const menu = document.getElementById('site-menu');
+  const toggle = document.getElementById('menu-toggle');
+  const backdrop = document.querySelector('.menu-backdrop');
+  if (!menu || !toggle) return;
+  let closeTimer;
+  const open = () => {
+    clearTimeout(closeTimer);
+    menu.hidden = backdrop.hidden = false;
+    requestAnimationFrame(() => document.documentElement.classList.add('menu-open'));
+    toggle.setAttribute('aria-expanded', 'true');
+    menu.querySelector('.menu-links a')?.focus({ preventScroll: true });
+  };
+  const close = (focusBack = true) => {
+    if (menu.hidden) return;
+    document.documentElement.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    closeTimer = setTimeout(() => { menu.hidden = backdrop.hidden = true; }, 250);
+    if (focusBack) toggle.focus({ preventScroll: true });
+  };
+  toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+  document.querySelectorAll('[data-menu-close]').forEach(el => el.addEventListener('click', () => close()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  menu.addEventListener('click', e => { if (e.target.closest('.menu-links a')) close(false); });
+})();
+
