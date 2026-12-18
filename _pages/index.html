@@ -24,20 +24,45 @@ permalink: /
 {% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
 {% assign mc = site.data.motcamera %}
 {% assign showcase = "rhode,bangkk,tundra" | split: "," %}
-<section class="hero home-hero">
-  <div class="container home-hero-grid">
-    <img class="home-logo" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="{{ site.title }} logo" width="240" height="240">
-    <div class="home-hero-text">
-    <p class="eyebrow" data-i18n="eyebrow">{{ t.eyebrow }}</p>
-    <h1>{{ site.title }}</h1>
-    <p class="lead">
-      <span data-lang="en">Custom ROMs, firmware and resources for Motorola devices, all in one place.</span>
-      <span data-lang="es">Custom ROMs, firmware y recursos para dispositivos Motorola, todo en un solo lugar.</span>
-    </p>
-    <div class="hero-actions">
-      <a class="btn" href="{{ '/devices/' | relative_url }}" data-i18n="btn_view_devices">{{ t.btn_view_devices }}</a>
-      <a class="btn btn-ghost" href="{{ site.telegram }}" target="_blank" rel="noopener" data-i18n="btn_telegram">{{ t.btn_telegram }}</a>
+<section class="hero home-hero about-hero">
+  <div class="container about-grid">
+    <div class="about-photo">
+      {% if site.profile_photo %}
+      <img src="{{ site.profile_photo | relative_url }}" alt="{{ site.name }}" width="320" height="320">
+      {% else %}
+      <img class="about-photo-logo" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="{{ site.title }} logo" width="320" height="320">
+      {% endif %}
     </div>
+    <div class="about-text">
+      <p class="eyebrow"><span data-lang="en">Hi, I'm</span><span data-lang="es">Hola, soy</span></p>
+      <h1>{{ site.name }}</h1>
+      <p class="about-role">
+        <span class="about-handle">Deivid21</span>
+        <span data-lang="en">Developer · Electronics Technician · LineageOS maintainer</span>
+        <span data-lang="es">Desarrollador · Técnico Electrónico · Maintainer de LineageOS</span>
+      </p>
+      <div class="about-bio">
+        <p data-lang="en">I'm a developer and <strong>Electronics Technician</strong>, about to graduate as an <strong>Electronics Engineer</strong> at INACAP. Day to day I work at <strong>S&amp;S Medical</strong> as a medical equipment technician, where I also build software and hardware tools for our technical work.</p>
+        <p data-lang="es">Soy desarrollador y <strong>Técnico Electrónico</strong>, próximo a titularme de <strong>Ingeniero Electrónico</strong> en INACAP. En el día a día trabajo en <strong>S&amp;S Medical</strong> como técnico de equipos médicos, donde además desarrollo herramientas de software y hardware para nuestro trabajo técnico.</p>
+        <p data-lang="en">I'm a maintainer, developer and contributor at <a href="https://lineageos.org/" target="_blank" rel="noopener">LineageOS</a>, the Android-based operating system for smartphones, tablets and more. Since {{ site.since }} I've kept Motorola phones up to date with device trees, kernels and builds, alongside other important projects for the Android community.</p>
+        <p data-lang="es">Soy maintainer, desarrollador y colaborador en <a href="https://lineageos.org/" target="_blank" rel="noopener">LineageOS</a>, el sistema operativo basado en Android para smartphones, tablets y más. Desde {{ site.since }} mantengo al día teléfonos Motorola con device trees, kernels y builds, junto con otros proyectos importantes para la comunidad Android.</p>
+      </div>
+      <ul class="about-skills" aria-label="Languages">
+        {% for l in site.data.skills %}<li style="--lang: {{ l.color }}; --lang-text: {{ l.text }}"><span class="lang-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ l.path }}"/></svg></span>{{ l.name }}</li>{% endfor %}
+      </ul>
+      <div class="about-links">
+        <a class="btn" href="{{ site.github }}" target="_blank" rel="noopener">{% include icons/github.svg %}GitHub</a>
+        <a class="btn btn-ghost" href="{{ site.gitlab }}" target="_blank" rel="noopener">GitLab</a>
+        <a class="btn btn-ghost" href="{{ site.telegram }}" target="_blank" rel="noopener">{% include icons/send.svg %}Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-facts">
+      <div><strong>{{ site.since }}</strong><span data-lang="en">building ROMs since</span><span data-lang="es">haciendo ROMs desde</span></div>
+      <div><strong>{{ site.devices | size }}</strong><span data-i18n="stat_devices">{{ t.stat_devices }}</span></div>
+      <div><strong>{{ active | size }}</strong><span data-i18n="stat_active">{{ t.stat_active }}</span></div>
+      <div><strong>{{ site.data.commons | size }}</strong><span data-i18n="stat_platforms">{{ t.stat_platforms }}</span></div>
     </div>
   </div>
 </section>
@@ -51,8 +76,8 @@ permalink: /
         <span class="project-kicker"><span data-lang="en">ROMs & downloads</span><span data-lang="es">ROMs y descargas</span></span>
         <h3 data-i18n="devices_title">{{ t.devices_title }}</h3>
         <p>
-          <span data-lang="en">Official and test builds of LineageOS and Evolution X for every Motorola device I maintain, with live build info, changelogs and guides.</span>
-          <span data-lang="es">Builds oficiales y de prueba de LineageOS y Evolution X para cada dispositivo Motorola que mantengo, con información de builds en vivo, changelogs y guías.</span>
+          <span data-lang="en">Official and test builds of LineageOS and other ROMs for every Motorola device I maintain, with live build info, changelogs and guides.</span>
+          <span data-lang="es">Builds oficiales y de prueba de LineageOS y otras ROMs para cada dispositivo Motorola que mantengo, con información de builds en vivo, changelogs y guías.</span>
         </p>
         <div class="project-stats">
           <div><strong>{{ site.devices | size }}</strong><span data-i18n="stat_devices">{{ t.stat_devices }}</span></div>
