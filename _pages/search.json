@@ -1,0 +1,40 @@
+---
+# For more Support see: https://t.me/Deivid21Hub
+#
+# Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Site search index: pages, devices and guides. Read by the search in the header.
+layout: null
+permalink: /search.json
+---
+{%- assign t = site.data.i18n.en -%}
+{%- assign es = site.data.i18n.es -%}
+[
+{"k":"page","t":{{ t.nav_devices | jsonify }},"te":{{ es.nav_devices | jsonify }},"u":{{ '/devices/' | relative_url | jsonify }},"x":"Deivid21 Hub ROMs LineageOS Evolution X downloads builds descargas dispositivos"},
+{"k":"page","t":{{ t.nav_guides | jsonify }},"te":{{ es.nav_guides | jsonify }},"u":{{ '/guides/' | relative_url | jsonify }},"x":"guides tutorials how to guías tutoriales cómo"},
+{"k":"page","t":"Moto Camera","u":{{ '/moto-camera/' | relative_url | jsonify }},"x":"Moto Camera prebuilt MotCamera camera cámara repos GitLab"},
+{"k":"page","t":{{ t.nav_donate | jsonify }},"te":{{ es.nav_donate | jsonify }},"u":{{ '/donate/' | relative_url | jsonify }},"x":"donate support GitHub Sponsors PayPal donar apoyar"},
+{"k":"page","t":"Legal","u":{{ '/legal/' | relative_url | jsonify }},"x":"legal trademarks credits license disclaimer marcas créditos licencia aviso"},
+{"k":"page","t":"Ley del Caos","u":"https://leydelcaos.github.io/","x":"band metal roadie banda"}
+{%- for d in site.devices -%}
+  {%- capture sub %}{{ d.codename }}{% if d.soc %} · {{ d.soc }}{% endif %}{% endcapture -%}
+  {%- capture x %}{{ d.vendor }} {{ d.aka | join: ' ' }} {{ d.platform }} {{ d.common }} {% for r in d.roms %}{{ r.name }} {% endfor %}{% endcapture -%}
+,{"k":"device","t":{{ d.name | jsonify }},"s":{{ sub | jsonify }},"u":{{ d.url | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+{%- assign guides = site.guides | sort: "order" -%}
+{%- for g in guides -%}
+,{"k":"guide","t":{{ g.title | jsonify }},"te":{{ g.title_es | default: g.title | jsonify }},"s":{{ g.description | jsonify }},"se":{{ g.description_es | default: g.description | jsonify }},"u":{{ g.url | relative_url | jsonify }},"x":{{ g.content | strip_html | truncatewords: 120 | normalize_whitespace | jsonify }}}
+{%- endfor -%}
+]

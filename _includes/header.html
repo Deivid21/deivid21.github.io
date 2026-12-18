@@ -23,6 +23,9 @@
       <span>{{ site.title }}</span>
     </a>
     <div class="nav-links">
+      <button class="search-toggle" type="button" data-search-open aria-haspopup="dialog" title="{{ t.search }}" aria-label="{{ t.search }}" data-i18n-label="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
       {% comment %} Settings: theme and language, opened from the gear {% endcomment %}
       <div class="settings">
         <button class="settings-toggle" type="button" data-settings-toggle aria-expanded="false" aria-controls="settings-panel" title="{{ t.settings }}" aria-label="{{ t.settings }}" data-i18n-label="settings">

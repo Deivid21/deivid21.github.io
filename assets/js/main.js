@@ -700,3 +700,107 @@ document.querySelectorAll('pre.code').forEach(pre => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
+// ── Site search: header button, "/" or Ctrl+K; searches /search.json ──
+(() => {
+  const box = document.querySelector('[data-search]');
+  if (!box) return;
+  const input = box.querySelector('[data-search-input]');
+  const list = box.querySelector('[data-search-results]');
+  const empty = box.querySelector('[data-search-empty]');
+  let index = null, loading = null, lastFocus = null, active = -1;
+
+  // Lowercase, without accents or symbols: "g52" finds "Moto G52", "guia" finds "Guía"
+  const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const load = () => loading || (loading = fetch(box.dataset.index)
+    .then(r => r.json())
+    .then(data => { index = data.map(e => ({ ...e, ft: fold(e.t + ' ' + (e.te || '')), fs: fold((e.s || '') + ' ' + (e.se || '')), fx: fold(e.x) })); })
+    .catch(() => { loading = null; }));
+
+  const score = (e, terms) => {
+    let total = 0;
+    for (const term of terms) {
+      if (e.ft.startsWith(term) || e.ft.includes(' ' + term)) total += 30;
+      else if (e.ft.includes(term)) total += 20;
+      else if (e.fs.includes(term)) total += 12;
+      else if (e.fx.includes(term)) total += 3;
+      else return 0;  // every word has to match somewhere
+    }
+    return total + (e.k === 'page' ? 2 : e.k === 'device' ? 1 : 0);
+  };
+
+  const render = () => {
+    const terms = fold(input.value).split(/\s+/).filter(Boolean);
+    const es = document.documentElement.lang === 'es';
+    list.replaceChildren();
+    active = -1;
+    if (!terms.length || !index) { empty.hidden = true; return; }
+    const hits = index.map(e => [score(e, terms), e]).filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0]).slice(0, 30);
+    empty.hidden = hits.length > 0;
+    for (const [, e] of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = e.u;
+      if (/^https?:/.test(e.u)) { a.target = '_blank'; a.rel = 'noopener'; }
+      const kind = document.createElement('span');
+      kind.className = 'search-kind';
+      kind.textContent = t('search_kind_' + e.k);
+      const title = document.createElement('strong');
+      title.textContent = (es && e.te) || e.t;
+      a.append(kind, title);
+      const sub = (es && e.se) || e.s;
+      if (sub) { const small = document.createElement('small'); small.textContent = sub; a.append(small); }
+      a.addEventListener('click', close);
+      li.append(a);
+      list.append(li);
+    }
+  };
+
+  const move = step => {
+    const links = [...list.querySelectorAll('a')];
+    if (!links.length) return;
+    active = (active + step + links.length) % links.length;
+    links.forEach((l, i) => l.classList.toggle('is-active', i === active));
+    links[active].scrollIntoView({ block: 'nearest' });
+  };
+
+  function open() {
+    if (!box.hidden) return;
+    lastFocus = document.activeElement;
+    input.placeholder = t('site_search_placeholder');
+    box.setAttribute('aria-label', t('search'));
+    box.hidden = false;
+    document.documentElement.classList.add('search-open');
+    input.focus();
+    input.select();
+    load().then(render);
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    document.documentElement.classList.remove('search-open');
+    lastFocus?.focus?.();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach(btn => btn.addEventListener('click', open));
+  box.querySelector('[data-search-close]').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });  // click outside the panel
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      const link = list.querySelectorAll('a')[Math.max(active, 0)];
+      if (link) { e.preventDefault(); link.click(); }
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') return close();
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+      e.preventDefault();
+      open();
+    }
+  });
+})();
+

@@ -7,6 +7,13 @@ en:
   nav_donate: Donate
   nav_legal: Legal
   menu: Menu
+  search: Search
+  site_search_placeholder: Search devices, codenames, guides…
+  search_close: Close search
+  search_none: Nothing found.
+  search_kind_page: Page
+  search_kind_device: Device
+  search_kind_guide: Guide
   settings: Settings
   settings_theme: Theme
   settings_language: Language
@@ -106,6 +113,13 @@ es:
   nav_donate: Donar
   nav_legal: Legal
   menu: Menú
+  search: Buscar
+  site_search_placeholder: Busca dispositivos, codenames, guías…
+  search_close: Cerrar búsqueda
+  search_none: No se encontró nada.
+  search_kind_page: Página
+  search_kind_device: Dispositivo
+  search_kind_guide: Guía
   settings: Ajustes
   settings_theme: Tema
   settings_language: Idioma
