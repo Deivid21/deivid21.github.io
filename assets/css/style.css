@@ -730,3 +730,19 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 .menu-links hr { width: calc(100% - 24px); margin: 12px auto; border: 0; border-top: 1px solid var(--border); }
 @media (prefers-reduced-motion: reduce) { .site-menu, .menu-backdrop { transition: none; } }
 
+/* ── Settings: theme and language, opened from the gear ─ */
+.settings { position: relative; flex: none; }
+.settings-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: transform .3s ease, background .2s ease; }
+.settings-toggle:hover { background: color-mix(in srgb, var(--md-on-surface) 10%, transparent); }
+.settings-toggle[aria-expanded="true"] { transform: rotate(45deg); background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.settings-toggle svg { width: 22px; height: 22px; }
+.settings-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; width: 230px;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px;
+  background: var(--md-surface-high); border: 1px solid var(--border); border-radius: 20px;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45);
+}
+.settings-panel[hidden] { display: none; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 12px; font-size: .9rem; color: var(--muted); }
+.settings-row .theme-toggle, .settings-row .lang-toggle { margin: 0; background: var(--md-surface-highest); }
+

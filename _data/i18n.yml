@@ -7,6 +7,9 @@ en:
   nav_donate: Donate
   nav_legal: Legal
   menu: Menu
+  settings: Settings
+  settings_theme: Theme
+  settings_language: Language
   menu_close: Close menu
   menu_projects: Projects
   menu_community: Community
@@ -103,6 +106,9 @@ es:
   nav_donate: Donar
   nav_legal: Legal
   menu: Menú
+  settings: Ajustes
+  settings_theme: Tema
+  settings_language: Idioma
   menu_close: Cerrar menú
   menu_projects: Proyectos
   menu_community: Comunidad

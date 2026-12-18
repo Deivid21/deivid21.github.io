@@ -689,3 +689,14 @@ document.querySelectorAll('pre.code').forEach(pre => {
   menu.addEventListener('click', e => { if (e.target.closest('.menu-links a')) close(false); });
 })();
 
+// ── Settings: theme and language, opened from the gear ──
+(() => {
+  const btn = document.querySelector('[data-settings-toggle]');
+  const panel = document.getElementById('settings-panel');
+  if (!btn || !panel) return;
+  const set = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', () => set(panel.hidden));
+  document.addEventListener('click', e => { if (!e.target.closest('.settings')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+
