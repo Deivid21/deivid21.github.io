@@ -632,10 +632,53 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 
 /* Home: personal presentation */
 .about-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; }
-.about-photo { width: clamp(150px, 22vw, 240px); aspect-ratio: 1; border-radius: 50%; padding: 6px; background: conic-gradient(from 210deg, var(--accent), var(--accent-soft), var(--accent)); box-shadow: 0 18px 40px -22px var(--accent); }
-.about-photo img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; background: var(--card); }
-.about-photo .about-photo-logo { object-fit: contain; padding: 18%; }
+.about-logo { width: clamp(150px, 22vw, 240px); }
+.about-logo img { width: 100%; height: auto; display: block; }
 .about-hero h1 { margin-bottom: .1em; }
+.about-text { min-width: 0; }
+
+/* With a photo: it fills the hero behind the text (same idea as the Ley del Caos site).
+   This hero stays dark on the light theme too, so the text reads over the photo. */
+.about-hero.has-photo {
+  --md-primary: #69d5e8; --md-on-primary: #01363e; --md-primary-container: #014e59; --md-outline: #7f9499;
+  --bg: #0b1517; --bg-soft: #232b2d; --card: rgba(25, 33, 35, .72); --card-hover: #232b2d;
+  --border: #374a4e; --text: #d9e4e7; --muted: #b4cacf; --accent: #69d5e8; --accent-soft: #014e59;
+  color-scheme: dark; position: relative; overflow: hidden; color: var(--text);
+  background: #0b1517; border-bottom-color: var(--border);
+  padding-top: min(108vw, 620px); padding-bottom: 56px;
+}
+.about-hero.has-photo .about-grid { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr); }
+.about-photo, .about-photo-bg { position: absolute; z-index: 0; pointer-events: none; }
+.about-photo-bg { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: blur(36px) saturate(1.2) brightness(.42); transform: scale(1.15); }
+.about-photo {
+  top: 0; left: 50%; transform: translateX(-50%);
+  height: min(150vw, 900px); width: auto; max-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, #000 45%, transparent 72%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, #000 45%, transparent 72%);
+          mask-composite: intersect;
+}
+.about-hero.has-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 40%, rgba(11, 21, 23, .85) 70%, #0b1517 100%);
+}
+.about-hero.has-photo h1, .about-hero.has-photo .about-role, .about-hero.has-photo .about-bio { text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.about-hero.has-photo .btn-ghost { background: rgba(11, 21, 23, .45); backdrop-filter: blur(6px); }
+/* Desktop: text on the left, the photo on the right over its blurred copy */
+@media (min-width: 1024px) {
+  .about-hero.has-photo { padding: 96px 0 88px; min-height: 640px; }
+  .about-hero.has-photo .about-text { max-width: 600px; }
+  .about-photo {
+    left: auto; right: max(2vw, calc((100vw - 1200px) / 2)); transform: none; height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 80%, transparent), linear-gradient(to bottom, #000 72%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 22%, #000 80%, transparent), linear-gradient(to bottom, #000 72%, transparent);
+  }
+  .about-hero.has-photo::after {
+    background:
+      linear-gradient(to right, rgba(11, 21, 23, .92) 0%, rgba(11, 21, 23, .7) 40%, transparent 70%),
+      linear-gradient(to bottom, transparent 75%, #0b1517 100%);
+  }
+}
 .about-role { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 16px; color: var(--muted); font-weight: 500; }
 .about-handle { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9rem; }
 .about-bio { max-width: 64ch; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }

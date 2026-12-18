@@ -21,9 +21,11 @@ title: Deivid21 Hub
 description: ROMs, firmware and resources for Motorola devices
 author: Deivid21
 # Portfolio: full name and profile photo shown on the home page
-# (leave profile_photo empty to show the logo instead)
+# (profile_photo: portrait shown sharp; profile_photo_bg: tiny copy blurred behind it;
+#  leave profile_photo empty to show the logo instead)
 name: Deivid Ignacio Parra
-profile_photo: /assets/img/profile.webp
+profile_photo: /assets/img/profile-full.webp
+profile_photo_bg: /assets/img/profile-blur.webp
 since: 2017
 copyright:
   name: Deivid Ignacio Parra (Deivid21)

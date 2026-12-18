@@ -24,15 +24,16 @@ permalink: /
 {% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
 {% assign mc = site.data.motcamera %}
 {% assign showcase = "rhode,bangkk,tundra" | split: "," %}
-<section class="hero home-hero about-hero">
+<section class="hero home-hero about-hero{% if site.profile_photo %} has-photo{% endif %}">
+  {% if site.profile_photo %}
+  {% comment %} The photo: sharp on top, a tiny blurred copy fills the background behind the text {% endcomment %}
+  <img class="about-photo-bg" src="{{ site.profile_photo_bg | default: site.profile_photo | relative_url }}" alt="" aria-hidden="true">
+  <img class="about-photo" src="{{ site.profile_photo | relative_url }}" alt="{{ site.name }}" width="1000" height="1500" fetchpriority="high">
+  {% endif %}
   <div class="container about-grid">
-    <div class="about-photo">
-      {% if site.profile_photo %}
-      <img src="{{ site.profile_photo | relative_url }}" alt="{{ site.name }}" width="320" height="320">
-      {% else %}
-      <img class="about-photo-logo" src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="{{ site.title }} logo" width="320" height="320">
-      {% endif %}
-    </div>
+    {% unless site.profile_photo %}
+    <div class="about-logo"><img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="{{ site.title }} logo" width="240" height="240"></div>
+    {% endunless %}
     <div class="about-text">
       <p class="eyebrow"><span data-lang="en">Hi, I'm</span><span data-lang="es">Hola, soy</span></p>
       <h1>{{ site.name }}</h1>
