@@ -1,6 +1,6 @@
 # Deivid21.dev
 
-Source of [deivid21.github.io](https://deivid21.github.io), my personal site: who I am, my projects and Deivid21 Hub, with ROMs, firmware and resources for the Motorola devices I maintain. Built with Jekyll and GitHub Pages.
+Source of [deivid21.dev](https://deivid21.dev), my personal site: who I am, my projects and Deivid21 Hub, with ROMs, firmware and resources for the Motorola devices I maintain. Built with Jekyll and GitHub Pages.
 
 ## License
 
