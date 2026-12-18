@@ -17,7 +17,7 @@
 {%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.codename %}{% capture page_desc %}Downloads, build info and guides for the {{ page.name }} ({{ page.codename }}): official and test builds of LineageOS and Evolution X.{% endcapture %}{% capture page_img %}{{ site.lineage_img }}{{ page.image | default: page.codename }}.png{% endcapture %}{% else %}{% assign page_desc = page.description | default: site.description %}{% capture page_img %}{{ page.og_image | default: '/assets/img/social-card.png' | absolute_url }}{% endcapture %}{% endif %}
+{% if page.codename %}{% capture page_desc %}Downloads, build info and guides for the {{ page.name }} ({{ page.codename }}): official and test builds of LineageOS and Evolution X.{% endcapture %}{% capture page_img %}{{ site.lineage_img }}{{ page.image | default: page.codename }}.png{% endcapture %}{% else %}{% assign page_desc = page.description | default: site.description %}{% capture page_img %}{{ page.og_image | default: '/assets/img/social-card.jpg' | absolute_url }}{% endcapture %}{% endif %}
 {% if page.codename %}{% capture page_title %}{{ page.name }} ({{ page.codename }}){% endcapture %}{% else %}{% assign page_title = page.title %}{% endif %}
 <title>{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page_desc | strip | escape }}">
