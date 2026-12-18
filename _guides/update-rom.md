@@ -5,7 +5,7 @@ order: 3
 devices: [all]
 needs_build: true
 image: /assets/img/guides/update-rom.svg
-updated: 2026-11-16
+updated: 2026-12-17
 title_es: Cómo actualizar una ROM
 description_es: Actualiza a una build más nueva de la misma ROM, sin perder tus datos.
 ---
@@ -36,7 +36,12 @@ Official LineageOS builds update by themselves: go to **Settings → System → 
    ```bash
    adb -d sideload rom.zip
    ```
-3. When it finishes, choose **Reboot system now**.
+3. *Optional:* if you use GApps or another add-on, flash it again after the update. Go to **Advanced → Reboot to recovery**: this switches the phone to the slot that now holds the new build. Then choose **Apply update → Apply from ADB** and send the zip:
+   ```bash
+   adb -d sideload addon.zip
+   ```
+   For GApps, the ones recommended by [LineageOS](https://wiki.lineageos.org/gapps/) are the best choice. Skip this if your build already includes GApps.
+4. When it finishes, choose **Reboot system now**.
 
 Don't format data: that would erase everything, and an update doesn't need it.
 
@@ -68,7 +73,12 @@ Las builds oficiales de LineageOS se actualizan solas: ve a **Ajustes → Sistem
    ```bash
    adb -d sideload rom.zip
    ```
-3. Cuando termine, elige **Reboot system now**.
+3. *Opcional:* si usas GApps u otro complemento, vuelve a instalarlo después de actualizar. Ve a **Advanced → Reboot to recovery**: así el teléfono cambia al slot que ahora tiene la nueva build. Luego elige **Apply update → Apply from ADB** y envía el zip:
+   ```bash
+   adb -d sideload complemento.zip
+   ```
+   Para GApps, lo mejor son las que recomienda [LineageOS](https://wiki.lineageos.org/gapps/). Omite este paso si tu build ya incluye GApps.
+4. Cuando termine, elige **Reboot system now**.
 
 No formatees los datos: borraría todo y una actualización no lo necesita.
 
