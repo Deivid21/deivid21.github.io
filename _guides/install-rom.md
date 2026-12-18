@@ -5,7 +5,7 @@ order: 2
 devices: [all]
 per_device: true
 image: /assets/img/guides/install-rom.svg
-updated: 2026-11-16
+updated: 2026-12-17
 title_es: Cómo instalar una ROM
 description_es: Instalación limpia desde firmware stock.
 ---
@@ -60,6 +60,9 @@ description_es: Instalación limpia desde firmware stock.
     <li>In the recovery, go to <strong>Factory reset → Format data / factory reset</strong>.</li>
     <li>Go back, choose <strong>Apply update → Apply from ADB</strong> and send the ROM from your PC:
       <pre class="code"><code>adb -d sideload rom.zip</code></pre></li>
+    <li><em>Optional:</em> to install GApps or another add-on, go to <strong>Advanced → Reboot to recovery</strong>, then choose <strong>Apply update → Apply from ADB</strong> again and send the zip:
+      <pre class="code"><code>adb -d sideload addon.zip</code></pre>
+      For GApps, the ones recommended by <a href="https://wiki.lineageos.org/gapps/">LineageOS</a> are the best choice. Skip this if your build already includes GApps (it says so on your device page).</li>
     <li>When it finishes, choose <strong>Reboot system now</strong>.</li>
   </ol>
 </div>
@@ -74,6 +77,9 @@ description_es: Instalación limpia desde firmware stock.
     <li>En el recovery, ve a <strong>Factory reset → Format data / factory reset</strong>.</li>
     <li>Vuelve, elige <strong>Apply update → Apply from ADB</strong> y envía la ROM desde tu PC:
       <pre class="code"><code>adb -d sideload rom.zip</code></pre></li>
+    <li><em>Opcional:</em> para instalar GApps u otro complemento, ve a <strong>Advanced → Reboot to recovery</strong>, luego elige otra vez <strong>Apply update → Apply from ADB</strong> y envía el zip:
+      <pre class="code"><code>adb -d sideload complemento.zip</code></pre>
+      Para GApps, lo mejor son las que recomienda <a href="https://wiki.lineageos.org/gapps/">LineageOS</a>. Omite este paso si tu build ya incluye GApps (lo indica la página de tu dispositivo).</li>
     <li>Cuando termine, elige <strong>Reboot system now</strong>.</li>
   </ol>
 </div>
