@@ -612,3 +612,50 @@ document.querySelectorAll('pre.code').forEach(pre => {
     copyWithFeedback(btn, location.origin + location.pathname + '#' + btn.dataset.anchor, 'link_copied', 'copy_link');
   });
 })();
+
+// ── Section links: a small link button next to section titles ──
+// Copies the page URL with the section's anchor and shows a short "Link copied" notice
+(() => {
+  const heads = document.querySelectorAll('main .block > h2, article.prose h2');
+  if (!heads.length) return;
+  const used = new Set([...document.querySelectorAll('[id]')].map(el => el.id));
+  const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+  const icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>';
+  let toast, timer;
+  const notify = () => {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = t('link_copied');
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 1800);
+  };
+  heads.forEach(h => {
+    if (!h.id) {
+      // A stable id: the i18n key when there is one, so it doesn't change with the language
+      const key = h.dataset.i18n || h.querySelector('[data-lang="en"]')?.textContent || h.textContent;
+      let id = slug(key.replace(/_/g, ' ')), n = 2;
+      while (used.has(id)) id = slug(key.replace(/_/g, ' ')) + '-' + n++;
+      h.id = id;
+    }
+    used.add(h.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-link';
+    btn.innerHTML = icon;
+    btn.title = t('copy_section_link');
+    btn.setAttribute('aria-label', t('copy_section_link'));
+    btn.addEventListener('click', () => {
+      history.replaceState(null, '', '#' + h.id);
+      const url = location.origin + location.pathname + '#' + h.id;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(notify, () => {});
+    });
+    h.classList.add('has-section-link');
+    h.appendChild(btn);
+  });
+})();
