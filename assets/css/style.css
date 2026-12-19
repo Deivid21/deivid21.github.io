@@ -671,7 +671,7 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 .lang-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--lang); color: var(--lang-text); }
 .lang-icon svg { width: 13px; height: 13px; fill: currentColor; }
 .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.about-links .btn { display: inline-flex; align-items: center; gap: 8px; }
+.about-links .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; }
 .about-links svg { width: 18px; height: 18px; }
 @media (max-width: 720px) {
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: start; }

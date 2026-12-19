@@ -7,6 +7,7 @@ en:
   nav_donate: Donate
   nav_legal: Legal
   menu: Menu
+  contact: Contact
   search: Search
   site_search_placeholder: Search devices, codenames, guides…
   search_close: Close search
@@ -113,6 +114,7 @@ es:
   nav_donate: Donar
   nav_legal: Legal
   menu: Menú
+  contact: Contacto
   search: Buscar
   site_search_placeholder: Busca dispositivos, codenames, guías…
   search_close: Cerrar búsqueda

@@ -804,3 +804,10 @@ document.querySelectorAll('pre.code').forEach(pre => {
   });
 })();
 
+// ── Contact links: the address is joined here, so bots don't find it in the HTML ──
+document.querySelectorAll('[data-mail-user]').forEach(a => {
+  const address = a.dataset.mailUser + '@' + a.dataset.mailDomain;
+  a.href = 'mailto:' + address;
+  a.title = address;
+});
+

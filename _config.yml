@@ -38,6 +38,9 @@ lang: en
 telegram: https://t.me/Deivid21Hub
 github: https://github.com/Deivid21
 gitlab: https://gitlab.com/Deivid21
+# Contact address, split so it isn't in the HTML as plain text (main.js joins it)
+contact_user: contact
+contact_domain: deivid21.dev
 
 # Donations
 donate:
