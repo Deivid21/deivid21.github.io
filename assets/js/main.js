@@ -804,10 +804,30 @@ document.querySelectorAll('pre.code').forEach(pre => {
   });
 })();
 
-// ── Contact links: the address is joined here, so bots don't find it in the HTML ──
-document.querySelectorAll('[data-mail-user]').forEach(a => {
-  const address = a.dataset.mailUser + '@' + a.dataset.mailDomain;
-  a.href = 'mailto:' + address;
-  a.title = address;
-});
+// ── Contact: the address is joined here, so bots don't find it in the HTML ──
+(() => {
+  const addressOf = el => el.dataset.mailUser + '@' + el.dataset.mailDomain;
+  document.querySelectorAll('[data-mail-user]').forEach(el => {
+    const address = addressOf(el);
+    if (el.matches('a')) el.href = 'mailto:' + address;
+    if (el.hasAttribute('data-mail-show')) el.textContent = address;
+  });
+  // "Write to me": opens the mail app with a subject and greeting in the current language
+  document.addEventListener('click', e => {
+    const compose = e.target.closest('[data-mail-compose]');
+    if (compose) {
+      compose.href = 'mailto:' + addressOf(compose) + '?subject=' + encodeURIComponent(t('contact_subject'))
+        + '&body=' + encodeURIComponent(t('contact_body'));
+      return;
+    }
+    const copy = e.target.closest('.copy-email');
+    if (!copy || !navigator.clipboard) return;
+    const label = copy.querySelector('span');
+    navigator.clipboard.writeText(addressOf(copy)).then(() => {
+      label.textContent = t('email_copied');
+      copy.classList.add('copied');
+      setTimeout(() => { label.textContent = t('copy_email'); copy.classList.remove('copied'); }, 1600);
+    }, () => {});
+  });
+})();
 

@@ -8,6 +8,19 @@ en:
   nav_legal: Legal
   menu: Menu
   contact: Contact
+  contact_lead: Questions about the builds, collaborations or anything else? Write to me.
+  email: Email
+  contact_email_text: For collaborations, work, questions about the projects or anything else. I usually answer within a few days.
+  write_to_me: Write to me
+  copy_email: Copy email
+  email_copied: Email copied!
+  contact_subject: Contact from deivid21.dev
+  contact_body: "Hi David,\n\n"
+  find_me_on: Find me on
+  contact_telegram_text: New builds, news and support
+  contact_github_text: Source code, releases and the site itself
+  contact_gitlab_text: Moto Camera prebuilts and other repos
+  contact_donate_text: Support my work with GitHub Sponsors or PayPal
   search: Search
   site_search_placeholder: Search devices, codenames, guides…
   search_close: Close search
@@ -115,6 +128,19 @@ es:
   nav_legal: Legal
   menu: Menú
   contact: Contacto
+  contact_lead: ¿Preguntas sobre las builds, colaboraciones o cualquier otra cosa? Escríbeme.
+  email: Correo
+  contact_email_text: Para colaboraciones, trabajo, dudas sobre los proyectos o lo que necesites. Suelo responder en unos días.
+  write_to_me: Escríbeme
+  copy_email: Copiar correo
+  email_copied: ¡Correo copiado!
+  contact_subject: Contacto desde deivid21.dev
+  contact_body: "Hola David,\n\n"
+  find_me_on: Encuéntrame en
+  contact_telegram_text: Builds nuevas, novedades y soporte
+  contact_github_text: Código fuente, releases y el propio sitio
+  contact_gitlab_text: Prebuilts de Moto Camera y otros repos
+  contact_donate_text: Apoya mi trabajo con GitHub Sponsors o PayPal
   search: Buscar
   site_search_placeholder: Busca dispositivos, codenames, guías…
   search_close: Cerrar búsqueda

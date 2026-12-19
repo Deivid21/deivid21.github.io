@@ -73,6 +73,7 @@
     <p class="menu-section" data-i18n="menu_community">{{ t.menu_community }}</p>
     <a href="{{ site.telegram }}" target="_blank" rel="noopener">{% include icons/send.svg %}<span data-i18n="btn_telegram">{{ t.btn_telegram }}</span><span class="menu-ext" aria-hidden="true">↗</span></a>
     <a href="{{ '/donate/' | relative_url }}"{% if page.url == '/donate/' %} class="active"{% endif %}>{% include icons/githubsponsors.svg %}<span data-i18n="nav_donate">{{ t.nav_donate }}</span></a>
+    <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} class="active"{% endif %}>{% include icons/mail.svg %}<span data-i18n="contact">{{ t.contact }}</span></a>
     <hr>
     <a href="{{ '/legal/' | relative_url }}"{% if page.url == '/legal/' %} class="active"{% endif %}>{% include icons/scale.svg %}<span data-i18n="nav_legal">{{ t.nav_legal }}</span></a>
   </nav>

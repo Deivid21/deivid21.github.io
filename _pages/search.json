@@ -26,6 +26,7 @@ permalink: /search.json
 {"k":"page","t":{{ t.nav_guides | jsonify }},"te":{{ es.nav_guides | jsonify }},"u":{{ '/guides/' | relative_url | jsonify }},"x":"guides tutorials how to guías tutoriales cómo"},
 {"k":"page","t":"Moto Camera","u":{{ '/moto-camera/' | relative_url | jsonify }},"x":"Moto Camera prebuilt MotCamera camera cámara repos GitLab"},
 {"k":"page","t":{{ t.nav_donate | jsonify }},"te":{{ es.nav_donate | jsonify }},"u":{{ '/donate/' | relative_url | jsonify }},"x":"donate support GitHub Sponsors PayPal donar apoyar"},
+{"k":"page","t":{{ t.contact | jsonify }},"te":{{ es.contact | jsonify }},"u":{{ '/contact/' | relative_url | jsonify }},"x":"contact email mail Telegram GitHub GitLab contacto correo"},
 {"k":"page","t":"Legal","u":{{ '/legal/' | relative_url | jsonify }},"x":"legal trademarks credits license disclaimer marcas créditos licencia aviso"},
 {"k":"page","t":"Ley del Caos","u":"https://leydelcaos.github.io/","x":"band metal roadie banda"}
 {%- for d in site.devices -%}
