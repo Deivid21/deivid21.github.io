@@ -31,7 +31,7 @@ layout: default
     <div class="device-hero-img">
       <img src="{{ site.lineage_img }}{{ page.image | default: page.codename }}.png"
            alt="{{ page.name }}"
-           onerror="this.onerror=null;this.src='{{ '/assets/img/device-placeholder.svg' | relative_url }}'">
+           data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
     </div>
     <div class="device-hero-info">
       {% capture vendor_prefix %}{{ page.vendor | downcase }} {% endcapture %}

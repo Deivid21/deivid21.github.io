@@ -17,6 +17,13 @@
 {%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- comment -%}
+  GitHub Pages can't send security headers, so the policy goes in meta tags. Only this site's
+  own scripts run. Styles and fonts also come from Google Fonts; images and the live build data
+  from lineageos.org, download.lineageos.org and raw.githubusercontent.com.
+{%- endcomment %}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://lineageos.org https://raw.githubusercontent.com; connect-src 'self' https://download.lineageos.org https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {% if page.codename %}{% capture page_desc %}Downloads, build info and guides for the {{ page.name }} ({{ page.codename }}): official and test builds of LineageOS and Evolution X.{% endcapture %}{% capture page_img %}{{ site.lineage_img }}{{ page.image | default: page.codename }}.png{% endcapture %}{% else %}{% assign page_desc = page.description | default: site.description %}{% capture page_img %}{{ page.og_image | default: '/assets/img/social-card.jpg' | absolute_url }}{% endcapture %}{% endif %}
 {% if page.codename %}{% capture page_title %}{{ page.name }} ({{ page.codename }}){% endcapture %}{% else %}{% assign page_title = page.title %}{% endif %}
 <title>{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}</title>

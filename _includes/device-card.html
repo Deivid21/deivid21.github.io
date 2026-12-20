@@ -35,7 +35,7 @@
   <div class="device-img">
     <img src="{{ site.lineage_img }}{{ d.image | default: d.codename }}.png"
          alt="{{ d.name }}" loading="lazy"
-         onerror="this.onerror=null;this.src='{{ '/assets/img/device-placeholder.svg' | relative_url }}'">
+         data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
   </div>
   <div class="device-info">
     <h3>{{ d.name }}</h3>

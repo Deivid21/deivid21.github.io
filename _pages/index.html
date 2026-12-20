@@ -109,7 +109,7 @@ permalink: /
       <div class="project-phones" aria-hidden="true">
         {% for cn in showcase %}
         <img src="{{ site.lineage_img }}{{ cn }}.png" alt="" loading="lazy"
-             onerror="this.onerror=null;this.src='{{ '/assets/img/device-placeholder.svg' | relative_url }}'">
+             data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
         {% endfor %}
       </div>
     </a>
