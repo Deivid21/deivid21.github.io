@@ -795,8 +795,8 @@ html.search-open body { overflow: hidden; }
   .contact-links { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ── Home intro: the logo opens big and shrinks into the header logo ──
-   default.html adds html.intro on the home page; main.js runs the move */
+/* ── Intro: the logo opens big and shrinks into the header logo ──
+   default.html adds html.intro when the visitor arrives from outside the site; main.js runs the move */
 .intro-overlay { display: none; }
 html.intro .intro-overlay, .intro-overlay.is-done {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000;

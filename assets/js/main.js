@@ -831,7 +831,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
   });
 })();
 
-// ── Home intro: the big logo shrinks into the header logo, every time the home opens ──
+// ── Intro: the big logo shrinks into the header logo, when arriving from outside the site ──
 (() => {
   const root = document.documentElement;
   const overlay = document.querySelector('[data-intro]');
