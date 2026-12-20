@@ -848,6 +848,9 @@ document.querySelectorAll('pre.code').forEach(pre => {
     root.classList.remove('intro', 'intro-header');  // the page fades in (CSS)
     overlay.classList.add('is-leaving', 'is-done');
     setTimeout(() => overlay.remove(), 350);
+    // A link to a section or a build (#…) stays on it, even if the layout moved during the intro
+    const anchor = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (anchor) anchor.scrollIntoView({ block: 'start' });
   };
 
   // Moves the copy frame by frame, reading where the header logo is on every frame
@@ -855,7 +858,6 @@ document.querySelectorAll('pre.code').forEach(pre => {
     if (state !== 'waiting') return;
     if (!target) return finish();
     state = 'moving';
-    window.scrollTo(0, 0);
     logo.style.animation = 'none';  // stop the CSS entrance and the safety timers
     overlay.style.animation = 'none';
     const from = logo.getBoundingClientRect();
