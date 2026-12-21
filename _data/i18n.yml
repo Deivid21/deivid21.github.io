@@ -7,6 +7,9 @@ en:
   nav_donate: Donate
   nav_legal: Legal
   menu: Menu
+  install_app: Install app
+  install_ios: "To install it, tap Share and then “Add to Home Screen”."
+  install_done: App installed!
   contact: Contact
   contact_lead: Questions about the builds, collaborations or anything else? Write to me.
   email: Email
@@ -127,6 +130,9 @@ es:
   nav_donate: Donar
   nav_legal: Legal
   menu: Menú
+  install_app: Instalar app
+  install_ios: "Para instalarla, toca Compartir y luego “Agregar a inicio”."
+  install_done: ¡App instalada!
   contact: Contacto
   contact_lead: ¿Preguntas sobre las builds, colaboraciones o cualquier otra cosa? Escríbeme.
   email: Correo

@@ -831,3 +831,9 @@ html.intro body { overflow: hidden; }
 @keyframes intro-show { to { visibility: visible; } }
 @keyframes intro-reveal { to { opacity: 1; } }
 
+/* Install app button (side menu), shown only where the browser can install */
+.menu-install { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 0; border-radius: 999px; background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.menu-install[hidden] { display: none; }
+.menu-install:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.menu-install .icon { width: 22px; height: 22px; flex: none; }
+
