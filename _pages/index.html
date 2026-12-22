@@ -21,7 +21,6 @@ permalink: /
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 {% comment %} Active = maintained, development started and at least one published ROM {% endcomment %}
-{% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
 {% assign mc = site.data.motcamera %}
 <section class="hero home-hero about-hero{% if site.profile_photo %} has-photo{% endif %}">
   {% if site.profile_photo %}
@@ -98,11 +97,6 @@ permalink: /
           <span data-lang="en">Official and test builds of LineageOS and other ROMs for every Motorola device I maintain, with live build info, changelogs and guides.</span>
           <span data-lang="es">Builds oficiales y de prueba de LineageOS y otras ROMs para cada dispositivo Motorola que mantengo, con información de builds en vivo, changelogs y guías.</span>
         </p>
-        <div class="project-stats">
-          <div><strong>{{ site.devices | size }}</strong><span data-i18n="stat_devices">{{ t.stat_devices }}</span></div>
-          <div><strong>{{ active | size }}</strong><span data-i18n="stat_active">{{ t.stat_active }}</span></div>
-          <div><strong>{{ site.data.commons | size }}</strong><span data-i18n="stat_platforms">{{ t.stat_platforms }}</span></div>
-        </div>
         <span class="project-cta"><span data-i18n="btn_view_devices">{{ t.btn_view_devices }}</span> →</span>
       </div>
       <div class="project-art" aria-hidden="true">
@@ -118,10 +112,6 @@ permalink: /
         <span data-lang="en">Keep the stock Motorola camera on your custom ROM: Moto Camera 2, 3 and 4 with AI, Photo Editor and more.</span>
         <span data-lang="es">Conserva la cámara original de Motorola en tu custom ROM: Moto Camera 2, 3 y 4 con AI, Photo Editor y más.</span>
       </p>
-      <div class="project-stats">
-        <div><strong>{{ mc.devices | size }}</strong><span data-i18n="stat_devices">{{ t.stat_devices }}</span></div>
-        <div><strong>{{ mc.repos | size }}</strong><span data-lang="en">platform repos</span><span data-lang="es">repos por plataforma</span></div>
-      </div>
       <span class="project-cta"><span data-lang="en">Set it up</span><span data-lang="es">Configurarlo</span> →</span>
     </a>
 

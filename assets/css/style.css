@@ -526,10 +526,6 @@ pre.code .copy { position: absolute; top: 8px; right: 8px; background: var(--car
 .project-kicker { color: var(--accent); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
 .project-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 13px; background: var(--accent-soft); color: var(--accent); font-size: 24px; }
 .project-icon-muted { background: var(--bg-soft); color: var(--text); }
-.project-stats { display: flex; gap: 26px; margin: 6px 0 14px; }
-.project-stats div { display: flex; flex-direction: column; }
-.project-stats strong { font-size: 1.6rem; line-height: 1.1; }
-.project-stats span { color: var(--muted); font-size: .85rem; }
 .project-cta { margin-top: auto; color: var(--accent); font-weight: 600; }
 .project-devices { grid-column: span 2; flex-direction: row; align-items: stretch; gap: 20px; padding: 0; background: linear-gradient(120deg, var(--card) 45%, var(--accent-soft)); }
 .project-devices .project-body { flex: 1 1 52%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px; }
