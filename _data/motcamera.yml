@@ -1,7 +1,7 @@
 # Moto Camera prebuilts for custom ROMs — source: MotCamera-common README (android-17) and MotCamera2 README (android-15, devices that stayed there).
 # Repo URLs are built as <gitlab><name>; clone folders as vendor/motorola/<name>.
 gitlab: https://gitlab.com/Deivid21/proprietary_vendor_motorola_
-image: https://play-lh.googleusercontent.com/C7-93qnLZBbZSe0geh2tIalXLzyBoiq0pAnHLxDyC3Z96Sipfis9hzGJ-OSeZ9kwSO_qttNyvzSkoTaSvq-n=w416-h235-rw
+image: /assets/img/projects/moto-camera.webp
 example_commit: https://github.com/Evolution-X-Devices/device_motorola_bangkk/commit/49025e7626cb2057be25acb57bee4795aeb74798
 packages:
 - Moto Camera 2
