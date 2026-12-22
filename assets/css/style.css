@@ -659,7 +659,8 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 .about-bio { max-width: 64ch; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
 .about-bio p { margin: 0 0 .7em; }
 .about-bio strong { color: var(--text); font-weight: 600; }
-.about-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.about-skills-label { margin: 18px 0 8px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.about-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .about-skills li { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 4px; border: 1px solid color-mix(in srgb, var(--lang) 45%, var(--border)); border-radius: 999px; font-family: var(--mono, monospace); font-size: .8rem; color: var(--text); background: color-mix(in srgb, var(--lang) 12%, var(--card)); }
 .lang-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--lang); color: var(--lang-text); }
 .lang-icon svg { width: 13px; height: 13px; fill: currentColor; }

@@ -46,7 +46,8 @@ permalink: /
         <p data-lang="en">I'm a maintainer, developer and contributor at <a href="https://lineageos.org/" target="_blank" rel="noopener">LineageOS</a>, the Android-based operating system for smartphones, tablets and more. Since {{ site.since }} I've kept Motorola phones up to date with device trees, kernels and builds, alongside other important projects for the Android community.</p>
         <p data-lang="es">Soy maintainer, desarrollador y colaborador en <a href="https://lineageos.org/" target="_blank" rel="noopener">LineageOS</a>, el sistema operativo basado en Android para smartphones, tablets y más. Desde {{ site.since }} mantengo al día teléfonos Motorola con device trees, kernels y builds, junto con otros proyectos importantes para la comunidad Android.</p>
       </div>
-      <ul class="about-skills" aria-label="Languages">
+      <p class="about-skills-label" id="skills-label" data-i18n="languages">{{ t.languages }}</p>
+      <ul class="about-skills" aria-labelledby="skills-label">
         {% for l in site.data.skills %}<li style="--lang: {{ l.color }}; --lang-text: {{ l.text }}"><span class="lang-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ l.path }}"/></svg></span>{{ l.name }}</li>{% endfor %}
       </ul>
       <div class="about-links">

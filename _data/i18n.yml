@@ -7,6 +7,7 @@ en:
   nav_donate: Donate
   nav_legal: Legal
   menu: Menu
+  languages: Languages
   install_app: Install app
   install_ios: "To install it, tap Share and then “Add to Home Screen”."
   install_done: App installed!
@@ -130,6 +131,7 @@ es:
   nav_donate: Donar
   nav_legal: Legal
   menu: Menú
+  languages: Lenguajes
   install_app: Instalar app
   install_ios: "Para instalarla, toca Compartir y luego “Agregar a inicio”."
   install_done: ¡App instalada!
