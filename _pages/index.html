@@ -23,7 +23,6 @@ permalink: /
 {% comment %} Active = maintained, development started and at least one published ROM {% endcomment %}
 {% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
 {% assign mc = site.data.motcamera %}
-{% assign showcase = "rhode,bangkk,tundra" | split: "," %}
 <section class="hero home-hero about-hero{% if site.profile_photo %} has-photo{% endif %}">
   {% if site.profile_photo %}
   {% comment %} The photo: sharp on top, a tiny blurred copy fills the background behind the text {% endcomment %}
@@ -106,11 +105,8 @@ permalink: /
         </div>
         <span class="project-cta"><span data-i18n="btn_view_devices">{{ t.btn_view_devices }}</span> →</span>
       </div>
-      <div class="project-phones" aria-hidden="true">
-        {% for cn in showcase %}
-        <img src="{{ site.lineage_img }}{{ cn }}.png" alt="" loading="lazy"
-             data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
-        {% endfor %}
+      <div class="project-art" aria-hidden="true">
+        <img src="{{ '/assets/img/devices-hero.svg' | relative_url }}" alt="" width="440" height="300" loading="lazy">
       </div>
     </a>
 
