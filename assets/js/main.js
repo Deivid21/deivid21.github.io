@@ -310,14 +310,12 @@ document.addEventListener('click', e => {
   copyWithFeedback(btn, btn.dataset.copy || (code && code.textContent.trim()));
 });
 
-// ── Official build info (LineageOS / Evolution X) ───────
-// Official ROM cards are filled with live data from each project. If a
-// request fails, the card keeps the values written in the device file.
-// Cards with their own download link (older builds) stay as written.
-(() => {
-  const cards = document.querySelectorAll('details.rom[data-type="official"]:not(.rom-soon):not(.rom-archived):not([data-static])');
+// ── Live data of official builds (LineageOS / Evolution X) ──
+// officialBuild[rom](codename, android) gives the newest build, or null if there is none.
+// Used by the ROM cards on device pages.
+const officialBuild = (() => {
   const srcEl = document.getElementById('rom-sources');
-  if (!cards.length || !srcEl) return;
+  if (!srcEl) return {};
   const SRC = JSON.parse(srcEl.textContent || '{}');
 
   const cache = {};
@@ -328,7 +326,7 @@ document.addEventListener('click', e => {
   const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
   const lineageAndroid = v => String(parseInt(v, 10) - 7);  // lineage-24.0 → Android 17
 
-  const loaders = {
+  return {
     async lineageos(codename, android) {
       const src = SRC.lineageos;
       // Wiki device data: <codename>.yml, or <codename>_variant1.yml for devices with variants
@@ -385,6 +383,15 @@ document.addEventListener('click', e => {
       };
     },
   };
+})();
+
+// ── Official ROM cards on device pages ──────────────────
+// Filled with live data from each project. If a request fails, the card keeps
+// the values written in the device file. Cards with their own download link
+// (older builds) stay as written.
+(() => {
+  const cards = document.querySelectorAll('details.rom[data-type="official"]:not(.rom-soon):not(.rom-archived):not([data-static])');
+  if (!cards.length) return;
 
   // ROM banner by Android version (live cards learn their version here)
   const banners = (() => { try { return JSON.parse(document.getElementById('rom-banners').textContent); } catch { return {}; } })();
@@ -424,7 +431,7 @@ document.addEventListener('click', e => {
   }
 
   cards.forEach(card => {
-    const load = loaders[card.dataset.rom];
+    const load = officialBuild[card.dataset.rom];
     if (!load) return;
     card.classList.add('rom-loading');
     load(card.dataset.codename, card.dataset.android)
