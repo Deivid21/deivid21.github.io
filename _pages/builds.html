@@ -1,0 +1,101 @@
+---
+layout: default
+title: Builds
+permalink: /builds/
+description: All the ROM builds for my devices in one place, newest first, with their device, version and download.
+---
+{%- comment -%}
+  For more Support see: https://t.me/Deivid21Hub
+
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% assign t = site.data.i18n.en %}
+<section class="hero hero-compact">
+  <div class="container hero-grid">
+    <img class="hero-art" src="{{ '/assets/img/builds-hero.svg' | relative_url }}" alt="" width="440" height="300">
+    <div class="hero-text">
+      <p class="eyebrow">Deivid21 Hub</p>
+      <h1 data-i18n="builds_title">{{ t.builds_title }}</h1>
+      <p class="lead" data-i18n="builds_lead">{{ t.builds_lead }}</p>
+    </div>
+  </div>
+</section>
+
+<section id="builds" class="container">
+  <div class="finder">
+    <div class="finder-bar">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="builds-search" type="search" placeholder="{{ t.builds_search }}" data-i18n-placeholder="builds_search" autocomplete="off" aria-label="Search builds">
+        <button id="builds-search-clear" class="search-clear" type="button" aria-label="Clear" hidden>✕</button>
+      </label>
+    </div>
+    <div class="builds-filters">
+      <div class="chips" id="builds-types">
+        <button class="chip" data-value="current" type="button"><span data-i18n="builds_current">{{ t.builds_current }}</span></button>
+        <button class="chip" data-value="official" type="button"><span data-i18n="builds_official">{{ t.builds_official }}</span></button>
+        <button class="chip" data-value="test" type="button"><span data-i18n="builds_test">{{ t.builds_test }}</span></button>
+        <button class="chip" data-value="archived" type="button"><span data-i18n="builds_archived">{{ t.builds_archived }}</span></button>
+      </div>
+      <div class="builds-selects">
+        <select id="builds-rom" aria-label="ROM"><option value="all" data-i18n="builds_all_roms">{{ t.builds_all_roms }}</option></select>
+        <select id="builds-android" aria-label="Android"><option value="all" data-i18n="builds_all_android">{{ t.builds_all_android }}</option></select>
+      </div>
+    </div>
+    <div class="finder-status">
+      <p class="builds-loading" id="builds-loading" role="status" data-i18n="builds_loading" hidden>{{ t.builds_loading }}</p>
+      <p class="results-count" id="builds-count" aria-live="polite"></p>
+    </div>
+  </div>
+
+  {% comment %} One row per published build. Rows with data-live get their version, date and size from
+     LineageOS or Evolution X in main.js, which also sorts the list and groups it by month {% endcomment %}
+  <div id="builds-list">
+    <ul class="builds">
+      {% for d in site.devices %}{% for rom in d.roms %}{% if rom.released == false %}{% continue %}{% endif %}
+      {% assign type = rom.type | default: "official" %}
+      {% capture card_id %}{% include rom-id.html rom=rom type=type %}{% endcapture %}
+      {% assign group = type %}{% if rom.archived or rom.status == "discontinued" %}{% assign group = "archived" %}{% endif %}
+      {% if type == "official" %}{% assign links = site.rom_links[rom.name] %}{% else %}{% assign links = "" %}{% endif %}
+      {% assign dl = rom.download | default: links.download | replace: "{codename}", d.codename %}
+      <li class="build" data-build data-rom="{{ rom.name | slugify }}" data-rom-name="{{ rom.name }}" data-codename="{{ d.codename }}" data-group="{{ group }}" data-android="{{ rom.android }}" data-date="{% if rom.date %}{{ rom.date | date: '%Y-%m-%d' }}{% endif %}"{% unless rom.download %} data-live{% endunless %}
+          data-index="{{ d.name }} | {{ d.aka | join: ' | ' }} | {{ d.codename }} | {{ d.platform }} | {{ d.common }} | {{ d.soc }} | {{ rom.name }} {{ rom.version }}">
+        <img class="build-img" src="{{ site.lineage_img }}{{ d.image | default: d.codename }}.png" alt="" loading="lazy" decoding="async" data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
+        <div class="build-main">
+          <a class="build-title" href="{{ d.url | relative_url }}#{{ card_id | strip }}"><strong>{{ d.name }}</strong> <code class="codename">{{ d.codename }}</code></a>
+          <p class="build-rom">{{ rom.name }} <span data-field="version">{{ rom.version }}</span></p>
+          <p class="build-meta">
+            <span data-field="date">{% if rom.date %}{{ rom.date | date: "%Y-%m-%d" }}{% endif %}</span>
+            <span data-field="size">{{ rom.filesize }}</span>
+            {% if rom.security_patch %}<span><span data-i18n="info_security_patch">{{ t.info_security_patch }}</span>: {{ rom.security_patch }}</span>{% endif %}
+          </p>
+          <div class="tags">
+            <span class="tag" data-field="android-tag"{% unless rom.android %} hidden{% endunless %}>Android <span data-field="android">{{ rom.android }}</span></span>
+            {% if type == "test" %}<span class="tag tag-soon" data-i18n="builds_tag_test">{{ t.builds_tag_test }}</span>{% else %}<span class="tag tag-ok" data-i18n="builds_tag_official">{{ t.builds_tag_official }}</span>{% endif %}
+            {% if group == "archived" %}<span class="tag tag-plain" data-i18n="archived">{{ t.archived }}</span>{% endif %}
+          </div>
+        </div>
+        {% if dl != "" %}<a class="btn build-dl" href="{{ dl }}" target="_blank" rel="noopener" data-i18n="download">{{ t.download }}</a>{% endif %}
+      </li>
+      {% endfor %}{% endfor %}
+    </ul>
+  </div>
+
+  <script id="rom-sources" type="application/json">{{ site.official_sources | jsonify }}</script>
+  <div id="builds-empty" class="empty" hidden>
+    <p data-i18n="builds_empty">{{ t.builds_empty }}</p>
+    <button class="btn btn-ghost" type="button" id="builds-reset" data-i18n="clear_filters">{{ t.clear_filters }}</button>
+  </div>
+</section>

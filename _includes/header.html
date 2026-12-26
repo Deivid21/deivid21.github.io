@@ -67,6 +67,7 @@
   <nav class="menu-links">
     <p class="menu-section" data-i18n="menu_projects">{{ t.menu_projects }}</p>
     <a href="{{ '/devices/' | relative_url }}"{% if page.layout == 'device' or page.url == '/devices/' %} class="active"{% endif %}>{% include icons/phone.svg %}<span data-i18n="nav_devices">{{ t.nav_devices }}</span></a>
+    <a href="{{ '/builds/' | relative_url }}"{% if page.url == '/builds/' %} class="active"{% endif %}>{% include icons/package.svg %}<span data-i18n="nav_builds">{{ t.nav_builds }}</span></a>
     <a href="{{ '/guides/' | relative_url }}"{% if page.layout == 'guide' or page.url == '/guides/' %} class="active"{% endif %}>{% include icons/book.svg %}<span data-i18n="nav_guides">{{ t.nav_guides }}</span></a>
     <a href="{{ '/moto-camera/' | relative_url }}"{% if page.url == '/moto-camera/' %} class="active"{% endif %}>{% include icons/camera.svg %}<span>Moto Camera</span></a>
     <a href="https://leydelcaos.com/" target="_blank" rel="noopener">{% include icons/music.svg %}<span>Ley del Caos</span><span class="menu-ext" aria-hidden="true">↗</span></a>

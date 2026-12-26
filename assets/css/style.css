@@ -831,3 +831,34 @@ html.intro body { overflow: hidden; }
 .menu-install:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 .menu-install .icon { width: 22px; height: 22px; flex: none; }
 
+/* ── Builds page ───────────────────────────────────────── */
+.builds-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
+.builds-filters .count { opacity: .7; }
+.builds-selects { display: flex; gap: 8px; }
+.builds-selects select { min-width: 0; padding: 7px 12px; border: 1px solid var(--md-outline-variant); border-radius: 8px; background: var(--md-surface-high); color: var(--text); font: inherit; font-size: .88rem; }
+.builds-loading { margin: 0; color: var(--muted); font-size: .88rem; }
+.builds-month { margin: 32px 0 12px; font-size: 1.15rem; }
+.builds-month::first-letter { text-transform: uppercase; }
+.builds { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.build { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 14px 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); transition: border-color .2s ease, background .2s ease; }
+.build:hover { border-color: var(--accent); background: var(--card-hover); }
+.build-img { width: 52px; height: 72px; object-fit: contain; }
+.build-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 16px; min-width: 0; }
+.build-title { color: var(--text); }
+.build-title:hover { color: var(--accent); text-decoration: none; }
+.build-title::after { content: ""; position: absolute; inset: 0; }  /* the whole row opens the device page */
+.build-main p { margin: 0; }
+.build-rom { grid-column: 1; font-weight: 500; font-size: .95rem; }
+.build-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 14px; color: var(--muted); font-size: .85rem; }
+.build-meta span:empty { display: none; }
+.build .tags { grid-column: 2; grid-row: 1 / span 3; justify-content: flex-end; margin: 0; }
+.build-dl { position: relative; z-index: 1; }
+@media (max-width: 720px) {
+  .builds-selects { width: 100%; }
+  .builds-selects select { flex: 1; }
+  .build { grid-template-columns: 44px minmax(0, 1fr); gap: 12px 14px; padding: 14px 16px; }
+  .build-img { width: 44px; height: 64px; align-self: start; }
+  .build-main { grid-template-columns: minmax(0, 1fr); }
+  .build .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
+  .build-dl { grid-column: 1 / -1; justify-content: center; padding-top: 8px; padding-bottom: 8px; }
+}

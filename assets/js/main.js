@@ -312,7 +312,7 @@ document.addEventListener('click', e => {
 
 // ── Live data of official builds (LineageOS / Evolution X) ──
 // officialBuild[rom](codename, android) gives the newest build, or null if there is none.
-// Used by the ROM cards on device pages.
+// Used by the ROM cards on device pages and by the Builds page.
 const officialBuild = (() => {
   const srcEl = document.getElementById('rom-sources');
   if (!srcEl) return {};
@@ -327,10 +327,10 @@ const officialBuild = (() => {
   const lineageAndroid = v => String(parseInt(v, 10) - 7);  // lineage-24.0 → Android 17
 
   return {
-    async lineageos(codename, android) {
+    async lineageos(codename, android, withWiki = true) {
       const src = SRC.lineageos;
-      // Wiki device data: <codename>.yml, or <codename>_variant1.yml for devices with variants
-      const wiki = get(fmt(src.wiki, { codename }), 'text')
+      // Wiki device data (maintainers): <codename>.yml, or <codename>_variant1.yml for devices with variants
+      const wiki = !withWiki ? '' : get(fmt(src.wiki, { codename }), 'text')
         .catch(() => get(fmt(src.wiki, { codename: codename + '_variant1' }), 'text'))
         .catch(() => '');
       const [builds, targets, wikiYml] = await Promise.all([
@@ -439,6 +439,130 @@ const officialBuild = (() => {
       .catch(() => {})
       .finally(() => card.classList.remove('rom-loading'));
   });
+})();
+
+// ── Builds page: every build, newest first, grouped by month ──
+(() => {
+  const box = document.getElementById('builds-list');
+  if (!box) return;
+  const rows = [...box.querySelectorAll('[data-build]')];
+  const search = document.getElementById('builds-search');
+  const clear = document.getElementById('builds-search-clear');
+  const types = document.getElementById('builds-types');
+  const selects = { rom: document.getElementById('builds-rom'), android: document.getElementById('builds-android') };
+  const loading = document.getElementById('builds-loading');
+  const DEFAULTS = { q: '', type: 'current', rom: 'all', android: 'all' };
+  const state = { ...DEFAULTS };
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
+  // One entry per field, so "fogos" doesn't match "fogo" followed by "sm4375"
+  const indexOf = r => [...r.dataset.index.split('|'), r.querySelector('[data-field="version"]').textContent, 'android' + r.dataset.android, 'a' + r.dataset.android].map(norm);
+
+  const pending = new Set(rows.filter(r => 'live' in r.dataset && officialBuild[r.dataset.rom]));
+  const inType = (r, type) => (type === 'current' ? r.dataset.group !== 'archived' : r.dataset.group === type);
+
+  // Sorted by date, one list per month; official builds without data go last
+  function draw() {
+    const words = state.q.trim().split(/\s+/).map(norm).filter(Boolean);
+    const base = rows.filter(r => !pending.has(r)
+      && words.every(w => indexOf(r).some(f => f.includes(w)))
+      && (state.rom === 'all' || r.dataset.rom === state.rom)
+      && (state.android === 'all' || r.dataset.android === state.android));
+    types.querySelectorAll('.chip').forEach(chip => {
+      const on = chip.dataset.value === state.type;
+      chip.classList.toggle('active', on);
+      chip.setAttribute('aria-pressed', on);
+      const count = chip.querySelector('.count') || chip.appendChild(Object.assign(document.createElement('span'), { className: 'count' }));
+      count.textContent = ' ' + base.filter(r => inType(r, chip.dataset.value)).length;
+    });
+    const shown = base.filter(r => inType(r, state.type)).sort((a, b) =>
+      b.dataset.date.localeCompare(a.dataset.date) || a.dataset.index.localeCompare(b.dataset.index, undefined, { numeric: true }));
+
+    const month = new Intl.DateTimeFormat(document.documentElement.lang === 'es' ? 'es' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const out = document.createDocumentFragment();
+    let last, list;
+    shown.forEach(r => {
+      const key = r.dataset.date.slice(0, 7);
+      if (key !== last) {
+        last = key;
+        const h = document.createElement('h2');
+        h.className = 'builds-month';
+        h.textContent = key ? month.format(new Date(key + '-01T00:00:00Z')) : t('builds_undated');
+        list = document.createElement('ul');
+        list.className = 'builds';
+        out.append(h, list);
+      }
+      list.append(r);
+    });
+    box.replaceChildren(out);
+    document.getElementById('builds-count').textContent = shown.length === 1 ? t('builds_count_one') : t('builds_count').replace('{n}', shown.length);
+    document.getElementById('builds-empty').hidden = shown.length > 0 || pending.size > 0;
+    loading.hidden = !pending.size;
+    clear.hidden = !state.q;
+  }
+
+  // ROM and Android options come from the builds themselves
+  function fillSelects() {
+    const options = (sel, pairs) => {
+      sel.querySelectorAll('option:not([value="all"])').forEach(o => o.remove());
+      pairs.forEach(([value, text]) => sel.append(new Option(text, value)));
+    };
+    options(selects.rom, [...new Map(rows.map(r => [r.dataset.rom, r.dataset.romName]))].sort((a, b) => a[1].localeCompare(b[1])));
+    options(selects.android, [...new Set(rows.map(r => r.dataset.android).filter(Boolean))].sort((a, b) => b - a).map(v => [v, 'Android ' + v]));
+    Object.entries(selects).forEach(([k, sel]) => { sel.value = state[k]; if (sel.value !== state[k] && !pending.size) { state[k] = 'all'; sel.value = 'all'; } });
+  }
+
+  // Keep the filters in the URL, so a view can be shared: /builds/?type=test&android=17
+  function update() {
+    search.value = state.q;
+    Object.entries(selects).forEach(([k, sel]) => { sel.value = state[k]; });
+    const params = new URLSearchParams();
+    Object.keys(DEFAULTS).forEach(k => { if (state[k] !== DEFAULTS[k]) params.set(k, state[k]); });
+    history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
+    draw();
+  }
+
+  search.addEventListener('input', () => { state.q = search.value; update(); });
+  clear.addEventListener('click', () => { state.q = ''; update(); search.focus(); });
+  types.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (chip) { state.type = chip.dataset.value; update(); }
+  });
+  Object.entries(selects).forEach(([k, sel]) => sel.addEventListener('change', () => { state[k] = sel.value; update(); }));
+  document.getElementById('builds-reset').addEventListener('click', () => { Object.assign(state, DEFAULTS); update(); });
+  document.getElementById('lang-toggle')?.addEventListener('click', draw);
+
+  const params = new URLSearchParams(location.search);
+  Object.keys(DEFAULTS).forEach(k => { if (params.has(k)) state[k] = params.get(k); });
+  if (![...types.children].some(c => c.dataset.value === state.type)) state.type = DEFAULTS.type;
+  fillSelects();
+  update();
+
+  // Official builds: six requests at a time, then added to the list together
+  const set = (r, field, value) => { if (value) r.querySelector(`[data-field="${field}"]`).textContent = value; };
+  async function load(r) {
+    try {
+      const info = await officialBuild[r.dataset.rom](r.dataset.codename, r.dataset.android, false);
+      if (!info) return;
+      if (info.android) {
+        r.dataset.android = info.android;
+        set(r, 'android', info.android);
+        r.querySelector('[data-field="android-tag"]').hidden = false;
+      }
+      if (info.date) {
+        r.dataset.date = new Date(info.date).toISOString().slice(0, 10);
+        set(r, 'date', r.dataset.date);
+      }
+      if (info.size) set(r, 'size', (info.size / 1024 ** 3).toFixed(2) + ' GB');
+      set(r, 'version', info.version);
+      if (info.status === 'discontinued') r.dataset.group = 'archived';
+    } catch { /* keep the row without a date */ }
+  }
+  const queue = [...pending];
+  const refresh = () => { pending.clear(); fillSelects(); update(); };
+  const late = setTimeout(refresh, 8000);  // slow connection: show what there is
+  Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await load(queue.shift()); }))
+    .then(() => { clearTimeout(late); refresh(); });
 })();
 
 // ── Latest Android version on home page cards ──────────

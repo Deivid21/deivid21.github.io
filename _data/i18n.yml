@@ -3,6 +3,23 @@
 
 en:
   nav_devices: Devices
+  nav_builds: Builds
+  builds_title: Builds
+  builds_lead: All the ROM builds for my devices, newest first. Find yours by device, codename, ROM or Android version.
+  builds_search: Search device, codename, ROM…
+  builds_current: Current
+  builds_official: Official
+  builds_test: Test
+  builds_archived: Archived
+  builds_tag_official: Official
+  builds_tag_test: Test build
+  builds_all_roms: All ROMs
+  builds_all_android: Any Android
+  builds_loading: Checking official builds…
+  builds_count: "{n} builds"
+  builds_count_one: 1 build
+  builds_undated: Other official builds
+  builds_empty: No builds match your search or filters.
   nav_guides: Guides
   nav_donate: Donate
   nav_legal: Legal
@@ -127,6 +144,23 @@ en:
 
 es:
   nav_devices: Dispositivos
+  nav_builds: Builds
+  builds_title: Builds
+  builds_lead: Todas las builds de ROMs para mis dispositivos, de la más nueva a la más antigua. Busca la tuya por dispositivo, codename, ROM o versión de Android.
+  builds_search: Busca dispositivo, codename, ROM…
+  builds_current: Actuales
+  builds_official: Oficiales
+  builds_test: De prueba
+  builds_archived: Archivadas
+  builds_tag_official: Oficial
+  builds_tag_test: De prueba
+  builds_all_roms: Todas las ROMs
+  builds_all_android: Cualquier Android
+  builds_loading: Consultando builds oficiales…
+  builds_count: "{n} builds"
+  builds_count_one: 1 build
+  builds_undated: Otras builds oficiales
+  builds_empty: Ninguna build coincide con tu búsqueda o filtros.
   nav_guides: Guías
   nav_donate: Donar
   nav_legal: Legal

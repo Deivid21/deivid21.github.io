@@ -23,6 +23,7 @@ permalink: /search.json
 {%- assign es = site.data.i18n.es -%}
 [
 {"k":"page","t":{{ t.nav_devices | jsonify }},"te":{{ es.nav_devices | jsonify }},"u":{{ '/devices/' | relative_url | jsonify }},"x":"Deivid21 Hub ROMs LineageOS Evolution X downloads builds descargas dispositivos"},
+{"k":"page","t":{{ t.nav_builds | jsonify }},"te":{{ es.nav_builds | jsonify }},"u":{{ '/builds/' | relative_url | jsonify }},"x":"builds latest downloads official test archived ROMs LineageOS Evolution X últimas descargas oficiales de prueba archivadas"},
 {"k":"page","t":{{ t.nav_guides | jsonify }},"te":{{ es.nav_guides | jsonify }},"u":{{ '/guides/' | relative_url | jsonify }},"x":"guides tutorials how to guías tutoriales cómo"},
 {"k":"page","t":"Moto Camera","u":{{ '/moto-camera/' | relative_url | jsonify }},"x":"Moto Camera prebuilt MotCamera camera cámara repos GitLab"},
 {"k":"page","t":{{ t.nav_donate | jsonify }},"te":{{ es.nav_donate | jsonify }},"u":{{ '/donate/' | relative_url | jsonify }},"x":"donate support GitHub Sponsors PayPal donar apoyar"},

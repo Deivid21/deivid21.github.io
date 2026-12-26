@@ -15,5 +15,5 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 {%- endcomment -%}
-{%- comment -%} Anchor of a ROM card on its device page {%- endcomment -%}
+{%- comment -%} Anchor of a ROM card on its device page; the Builds page links to it {%- endcomment -%}
 {% if include.rom.id %}{{ include.rom.id }}{% else %}{{ include.rom.name | slugify }}-{{ include.type }}{% if include.rom.android %}{% if include.type == "test" or include.rom.archived or include.rom.download %}-a{{ include.rom.android }}{% endif %}{% endif %}{% endif %}
