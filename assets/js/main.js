@@ -702,7 +702,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
 
 // ── Site search: header button, "/" or Ctrl+K; searches /search.json ──
 (() => {
-  const box = document.querySelector('[data-search]');
+  const box = document.querySelector('[data-site-search]');  // not data-search: the device cards use it
   if (!box) return;
   const input = box.querySelector('[data-search-input]');
   const list = box.querySelector('[data-search-results]');
@@ -883,7 +883,10 @@ document.querySelectorAll('pre.code').forEach(pre => {
 
   // Start once the logo is shown and the fonts are in, so the header has its final layout
   const logoReady = logo.complete ? Promise.resolve() : new Promise(r => logo.addEventListener('load', r, { once: true }));
-  const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+  // Fonts get 2 seconds at most, so a slow connection doesn't hold the page
+  const fontsReady = document.fonts
+    ? Promise.race([document.fonts.ready.catch(() => {}), new Promise(r => setTimeout(r, 2000))])
+    : Promise.resolve();
   const minTime = new Promise(r => setTimeout(r, 1300));
   Promise.all([logoReady, fontsReady, minTime]).then(shrink);
 })();

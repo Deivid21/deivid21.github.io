@@ -35,6 +35,8 @@
     if (fromOutside && !reduced && !sessionStorage.getItem('intro')) {
       d.classList.add('intro');
       sessionStorage.setItem('intro', '1');
+      // Whatever happens to main.js, never leave the page locked behind the intro
+      setTimeout(() => d.classList.remove('intro', 'intro-header'), 4500);
     }
   } catch (e) { /* no sessionStorage: skip the intro */ }
 
