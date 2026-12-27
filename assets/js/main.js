@@ -441,7 +441,7 @@ const officialBuild = (() => {
   });
 })();
 
-// ── Builds page: every build, newest first, grouped by month ──
+// ── Builds page: search, filters panel, sorting ─────────
 (() => {
   const box = document.getElementById('builds-list');
   if (!box) return;
@@ -449,11 +449,25 @@ const officialBuild = (() => {
   const search = document.getElementById('builds-search');
   const clear = document.getElementById('builds-search-clear');
   const types = document.getElementById('builds-types');
-  const selects = { rom: document.getElementById('builds-rom'), android: document.getElementById('builds-android') };
+  const panel = document.getElementById('builds-panel');
+  const chipRows = [...panel.querySelectorAll('.chips[data-filter-key]')];
+  const selects = [...panel.querySelectorAll('select[data-filter-key]')];
   const loading = document.getElementById('builds-loading');
-  const DEFAULTS = { q: '', type: 'current', rom: 'all', android: 'all' };
+  const DEFAULTS = { q: '', type: 'current', common: 'all', android: 'all', rom: 'all', sort: 'newest' };
   const state = { ...DEFAULTS };
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
+  // boot.js swaps failed photos, but it can't see them while their row is out of the page
+  rows.forEach(r => {
+    const img = r.querySelector('.build-img');
+    img.addEventListener('error', () => { if (!img.src.endsWith(img.dataset.fallback)) img.src = img.dataset.fallback; });
+  });
+
+  // Common trees with builds, in the order of the Devices page
+  const commonSelect = document.getElementById('b-common');
+  [...commonSelect.options].forEach(o => { if (o.value !== 'all' && !rows.some(r => r.dataset.common === o.value)) o.remove(); });
+  const commons = [...commonSelect.options].map(o => o.value);
+  const commonName = id => [...commonSelect.options].find(o => o.value === id)?.textContent || id;
 
   // One entry per field, so "fogos" doesn't match "fogo" followed by "sm4375"
   const indexOf = r => [...r.dataset.index.split('|'), r.querySelector('[data-field="version"]').textContent, 'android' + r.dataset.android, 'a' + r.dataset.android].map(norm);
@@ -461,13 +475,12 @@ const officialBuild = (() => {
   const pending = new Set(rows.filter(r => 'live' in r.dataset && officialBuild[r.dataset.rom]));
   const inType = (r, type) => (type === 'current' ? r.dataset.group !== 'archived' : r.dataset.group === type);
 
-  // Sorted by date, one list per month; official builds without data go last
+  // One list per month (newest first, official builds without data last), per common tree, or a single one by name
   function draw() {
     const words = state.q.trim().split(/\s+/).map(norm).filter(Boolean);
     const base = rows.filter(r => !pending.has(r)
       && words.every(w => indexOf(r).some(f => f.includes(w)))
-      && (state.rom === 'all' || r.dataset.rom === state.rom)
-      && (state.android === 'all' || r.dataset.android === state.android));
+      && ['common', 'android', 'rom'].every(k => state[k] === 'all' || r.dataset[k] === state[k]));
     types.querySelectorAll('.chip').forEach(chip => {
       const on = chip.dataset.value === state.type;
       chip.classList.toggle('active', on);
@@ -475,47 +488,86 @@ const officialBuild = (() => {
       const count = chip.querySelector('.count') || chip.appendChild(Object.assign(document.createElement('span'), { className: 'count' }));
       count.textContent = ' ' + base.filter(r => inType(r, chip.dataset.value)).length;
     });
-    const shown = base.filter(r => inType(r, state.type)).sort((a, b) =>
-      b.dataset.date.localeCompare(a.dataset.date) || a.dataset.index.localeCompare(b.dataset.index, undefined, { numeric: true }));
+    const byDate = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
+    const byName = (a, b) => a.dataset.index.localeCompare(b.dataset.index, undefined, { numeric: true });
+    const byCommon = (a, b) => commons.indexOf(a.dataset.common) - commons.indexOf(b.dataset.common);
+    const order = { newest: [byDate, byName], common: [byCommon, byDate, byName], name: [byName, byDate] }[state.sort];
+    const shown = base.filter(r => inType(r, state.type)).sort((a, b) => order.reduce((n, by) => n || by(a, b), 0));
 
     const month = new Intl.DateTimeFormat(document.documentElement.lang === 'es' ? 'es' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const groups = {
+      newest: { key: r => r.dataset.date.slice(0, 7), title: k => (k ? month.format(new Date(k + '-01T00:00:00Z')) : t('builds_undated')) },
+      common: { key: r => r.dataset.common, title: commonName },
+      name: { key: () => '' },
+    }[state.sort];
     const out = document.createDocumentFragment();
     let last, list;
     shown.forEach(r => {
-      const key = r.dataset.date.slice(0, 7);
+      const key = groups.key(r);
       if (key !== last) {
         last = key;
-        const h = document.createElement('h2');
-        h.className = 'builds-month';
-        h.textContent = key ? month.format(new Date(key + '-01T00:00:00Z')) : t('builds_undated');
+        if (groups.title) out.append(Object.assign(document.createElement('h2'), { className: 'builds-month', textContent: groups.title(key) }));
         list = document.createElement('ul');
         list.className = 'builds';
-        out.append(h, list);
+        out.append(list);
       }
       list.append(r);
     });
     box.replaceChildren(out);
     document.getElementById('builds-count').textContent = shown.length === 1 ? t('builds_count_one') : t('builds_count').replace('{n}', shown.length);
+    document.getElementById('builds-show').textContent = t('builds_show').replace('{n}', shown.length);
     document.getElementById('builds-empty').hidden = shown.length > 0 || pending.size > 0;
     loading.hidden = !pending.size;
     clear.hidden = !state.q;
   }
 
-  // ROM and Android options come from the builds themselves
-  function fillSelects() {
-    const options = (sel, pairs) => {
-      sel.querySelectorAll('option:not([value="all"])').forEach(o => o.remove());
-      pairs.forEach(([value, text]) => sel.append(new Option(text, value)));
+  // ROM and Android chips come from the builds themselves; Android is known once official builds load
+  function fillChips() {
+    const values = {
+      rom: [...new Map(rows.map(r => [r.dataset.rom, r.dataset.romName]))].sort((a, b) => a[1].localeCompare(b[1])),
+      android: [...new Set(rows.map(r => r.dataset.android).filter(Boolean))].sort((a, b) => b - a).map(v => [v, 'Android ' + v]),
     };
-    options(selects.rom, [...new Map(rows.map(r => [r.dataset.rom, r.dataset.romName]))].sort((a, b) => a[1].localeCompare(b[1])));
-    options(selects.android, [...new Set(rows.map(r => r.dataset.android).filter(Boolean))].sort((a, b) => b - a).map(v => [v, 'Android ' + v]));
-    Object.entries(selects).forEach(([k, sel]) => { sel.value = state[k]; if (sel.value !== state[k] && !pending.size) { state[k] = 'all'; sel.value = 'all'; } });
+    chipRows.forEach(row => {
+      const key = row.dataset.filterKey;
+      row.querySelectorAll('.chip:not([data-value="all"])').forEach(c => c.remove());
+      values[key].forEach(([value, text]) => {
+        const chip = Object.assign(document.createElement('button'), { type: 'button', className: 'chip', textContent: text });
+        chip.dataset.value = value;
+        row.append(chip);
+      });
+      if (state[key] !== 'all' && !pending.size && !values[key].some(v => v[0] === state[key])) state[key] = 'all';
+    });
   }
 
-  // Keep the filters in the URL, so a view can be shared: /builds/?type=test&android=17
-  function update() {
+  function syncControls() {
     search.value = state.q;
-    Object.entries(selects).forEach(([k, sel]) => { sel.value = state[k]; });
+    selects.forEach(sel => { sel.value = state[sel.dataset.filterKey]; });
+    chipRows.forEach(row => row.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.value === state[row.dataset.filterKey])));
+  }
+
+  // Filters in use, each one removable, and their number on the Filters button
+  function renderActive() {
+    const label = {
+      common: commonName,
+      android: v => 'Android ' + v,
+      rom: v => rows.find(r => r.dataset.rom === v)?.dataset.romName || v,
+      sort: v => t('sort_by') + ': ' + t('sort_' + v),
+    };
+    const keys = Object.keys(label).filter(k => state[k] !== DEFAULTS[k]);
+    document.getElementById('builds-active').replaceChildren(...keys.map(k => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'chip chip-removable', textContent: label[k](state[k]) + ' ✕' });
+      b.addEventListener('click', () => { state[k] = DEFAULTS[k]; update(); });
+      return b;
+    }));
+    const badge = document.getElementById('builds-filters-badge');
+    badge.hidden = !keys.length;
+    badge.textContent = keys.length;
+  }
+
+  // Keep the filters in the URL, so a view can be shared: /builds/?type=test&common=sm6375
+  function update() {
+    syncControls();
+    renderActive();
     const params = new URLSearchParams();
     Object.keys(DEFAULTS).forEach(k => { if (state[k] !== DEFAULTS[k]) params.set(k, state[k]); });
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
@@ -528,14 +580,22 @@ const officialBuild = (() => {
     const chip = e.target.closest('.chip');
     if (chip) { state.type = chip.dataset.value; update(); }
   });
-  Object.entries(selects).forEach(([k, sel]) => sel.addEventListener('change', () => { state[k] = sel.value; update(); }));
+  selects.forEach(sel => sel.addEventListener('change', () => { state[sel.dataset.filterKey] = sel.value; update(); }));
+  chipRows.forEach(row => row.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (chip) { state[row.dataset.filterKey] = chip.dataset.value; update(); }
+  }));
+  document.getElementById('builds-filters-open').addEventListener('click', () => panel.showModal());
+  document.getElementById('builds-clear').addEventListener('click', () => { Object.assign(state, DEFAULTS, { q: state.q, type: state.type }); update(); });
+  panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });  // tap outside closes
   document.getElementById('builds-reset').addEventListener('click', () => { Object.assign(state, DEFAULTS); update(); });
-  document.getElementById('lang-toggle')?.addEventListener('click', draw);
+  document.getElementById('lang-toggle')?.addEventListener('click', () => { renderActive(); draw(); });
 
   const params = new URLSearchParams(location.search);
   Object.keys(DEFAULTS).forEach(k => { if (params.has(k)) state[k] = params.get(k); });
   if (![...types.children].some(c => c.dataset.value === state.type)) state.type = DEFAULTS.type;
-  fillSelects();
+  selects.forEach(sel => { const k = sel.dataset.filterKey; if (![...sel.options].some(o => o.value === state[k])) state[k] = DEFAULTS[k]; });
+  fillChips();
   update();
 
   // Official builds: six requests at a time, then added to the list together
@@ -559,7 +619,7 @@ const officialBuild = (() => {
     } catch { /* keep the row without a date */ }
   }
   const queue = [...pending];
-  const refresh = () => { pending.clear(); fillSelects(); update(); };
+  const refresh = () => { pending.clear(); fillChips(); update(); };
   const late = setTimeout(refresh, 8000);  // slow connection: show what there is
   Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await load(queue.shift()); }))
     .then(() => { clearTimeout(late); refresh(); });

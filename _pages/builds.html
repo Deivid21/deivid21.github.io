@@ -41,24 +41,70 @@ description: All the ROM builds for my devices in one place, newest first, with 
         <input id="builds-search" type="search" placeholder="{{ t.builds_search }}" data-i18n-placeholder="builds_search" autocomplete="off" aria-label="Search builds">
         <button id="builds-search-clear" class="search-clear" type="button" aria-label="Clear" hidden>✕</button>
       </label>
+      <button id="builds-filters-open" class="filters-btn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+        <span data-i18n="filters">{{ t.filters }}</span>
+        <span class="filters-badge" id="builds-filters-badge" hidden></span>
+      </button>
     </div>
-    <div class="builds-filters">
-      <div class="chips" id="builds-types">
-        <button class="chip" data-value="current" type="button"><span data-i18n="builds_current">{{ t.builds_current }}</span></button>
-        <button class="chip" data-value="official" type="button"><span data-i18n="builds_official">{{ t.builds_official }}</span></button>
-        <button class="chip" data-value="test" type="button"><span data-i18n="builds_test">{{ t.builds_test }}</span></button>
-        <button class="chip" data-value="archived" type="button"><span data-i18n="builds_archived">{{ t.builds_archived }}</span></button>
-      </div>
-      <div class="builds-selects">
-        <select id="builds-rom" aria-label="ROM"><option value="all" data-i18n="builds_all_roms">{{ t.builds_all_roms }}</option></select>
-        <select id="builds-android" aria-label="Android"><option value="all" data-i18n="builds_all_android">{{ t.builds_all_android }}</option></select>
-      </div>
+    <div class="chips builds-types" id="builds-types">
+      <button class="chip" data-value="current" type="button"><span data-i18n="builds_current">{{ t.builds_current }}</span></button>
+      <button class="chip" data-value="official" type="button"><span data-i18n="builds_official">{{ t.builds_official }}</span></button>
+      <button class="chip" data-value="test" type="button"><span data-i18n="builds_test">{{ t.builds_test }}</span></button>
+      <button class="chip" data-value="archived" type="button"><span data-i18n="builds_archived">{{ t.builds_archived }}</span></button>
     </div>
     <div class="finder-status">
+      <div class="active-filters" id="builds-active"></div>
       <p class="builds-loading" id="builds-loading" role="status" data-i18n="builds_loading" hidden>{{ t.builds_loading }}</p>
       <p class="results-count" id="builds-count" aria-live="polite"></p>
     </div>
   </div>
+
+  <dialog id="builds-panel" class="filters-panel" aria-labelledby="builds-panel-title">
+    <form method="dialog" class="filters-inner">
+      <div class="filters-head">
+        <h2 id="builds-panel-title" data-i18n="filters">{{ t.filters }}</h2>
+        <button class="icon-btn" value="close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="filter-field">
+        <label for="b-common" data-i18n="filter_common">{{ t.filter_common }}</label>
+        <select id="b-common" data-filter-key="common">
+          <option value="all" data-i18n="filter_all">{{ t.filter_all }}</option>
+          {% for c in site.data.commons %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+
+      {% comment %} The Android and ROM chips are added by main.js from the builds in the list {% endcomment %}
+      <div class="filter-field">
+        <span class="filter-label" data-i18n="filter_android">{{ t.filter_android }}</span>
+        <div class="chips" data-filter-key="android">
+          <button class="chip active" data-value="all" type="button"><span data-i18n="filter_all">{{ t.filter_all }}</span></button>
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <span class="filter-label" data-i18n="filter_rom">{{ t.filter_rom }}</span>
+        <div class="chips" data-filter-key="rom">
+          <button class="chip active" data-value="all" type="button"><span data-i18n="filter_all">{{ t.filter_all }}</span></button>
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label for="b-sort" data-i18n="sort_by">{{ t.sort_by }}</label>
+        <select id="b-sort" data-filter-key="sort">
+          <option value="newest" data-i18n="sort_newest">{{ t.sort_newest }}</option>
+          <option value="common" data-i18n="sort_common">{{ t.sort_common }}</option>
+          <option value="name" data-i18n="sort_name">{{ t.sort_name }}</option>
+        </select>
+      </div>
+
+      <div class="filters-foot">
+        <button class="btn btn-ghost" type="button" id="builds-clear" data-i18n="clear_all">{{ t.clear_all }}</button>
+        <button class="btn" value="close" id="builds-show"></button>
+      </div>
+    </form>
+  </dialog>
 
   {% comment %} One row per published build. Rows with data-live get their version, date and size from
      LineageOS or Evolution X in main.js, which also sorts the list and groups it by month {% endcomment %}
@@ -70,7 +116,7 @@ description: All the ROM builds for my devices in one place, newest first, with 
       {% assign group = type %}{% if rom.archived or rom.status == "discontinued" %}{% assign group = "archived" %}{% endif %}
       {% if type == "official" %}{% assign links = site.rom_links[rom.name] %}{% else %}{% assign links = "" %}{% endif %}
       {% assign dl = rom.download | default: links.download | replace: "{codename}", d.codename %}
-      <li class="build" data-build data-rom="{{ rom.name | slugify }}" data-rom-name="{{ rom.name }}" data-codename="{{ d.codename }}" data-group="{{ group }}" data-android="{{ rom.android }}" data-date="{% if rom.date %}{{ rom.date | date: '%Y-%m-%d' }}{% endif %}"{% unless rom.download %} data-live{% endunless %}
+      <li class="build" data-build data-rom="{{ rom.name | slugify }}" data-rom-name="{{ rom.name }}" data-codename="{{ d.codename }}" data-common="{{ d.common }}" data-group="{{ group }}" data-android="{{ rom.android }}" data-date="{% if rom.date %}{{ rom.date | date: '%Y-%m-%d' }}{% endif %}"{% unless rom.download %} data-live{% endunless %}
           data-index="{{ d.name }} | {{ d.aka | join: ' | ' }} | {{ d.codename }} | {{ d.platform }} | {{ d.common }} | {{ d.soc }} | {{ rom.name }} {{ rom.version }}">
         <img class="build-img" src="{{ site.lineage_img }}{{ d.image | default: d.codename }}.png" alt="" loading="lazy" decoding="async" data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
         <div class="build-main">

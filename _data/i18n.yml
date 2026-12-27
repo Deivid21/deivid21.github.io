@@ -13,14 +13,13 @@ en:
   builds_archived: Archived
   builds_tag_official: Official
   builds_tag_test: Test build
-  builds_all_roms: All ROMs
-  builds_all_android: Any Android
   builds_loading: Checking official builds…
   builds_count: "{n} builds"
   builds_count_one: 1 build
   recent_builds: Recent builds
   see_more: See more
   builds_undated: Other official builds
+  builds_show: "Show {n} builds"
   builds_empty: No builds match your search or filters.
   nav_guides: Guides
   nav_donate: Donate
@@ -156,14 +155,13 @@ es:
   builds_archived: Archivadas
   builds_tag_official: Oficial
   builds_tag_test: De prueba
-  builds_all_roms: Todas las ROMs
-  builds_all_android: Cualquier Android
   builds_loading: Consultando builds oficiales…
   builds_count: "{n} builds"
   builds_count_one: 1 build
   recent_builds: Builds recientes
   see_more: Ver más
   builds_undated: Otras builds oficiales
+  builds_show: "Mostrar {n} builds"
   builds_empty: Ninguna build coincide con tu búsqueda o filtros.
   nav_guides: Guías
   nav_donate: Donar
