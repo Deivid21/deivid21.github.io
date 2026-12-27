@@ -18,6 +18,8 @@ en:
   builds_loading: Checking official builds…
   builds_count: "{n} builds"
   builds_count_one: 1 build
+  recent_builds: Recent builds
+  see_more: See more
   builds_undated: Other official builds
   builds_empty: No builds match your search or filters.
   nav_guides: Guides
@@ -159,6 +161,8 @@ es:
   builds_loading: Consultando builds oficiales…
   builds_count: "{n} builds"
   builds_count_one: 1 build
+  recent_builds: Builds recientes
+  see_more: Ver más
   builds_undated: Otras builds oficiales
   builds_empty: Ninguna build coincide con tu búsqueda o filtros.
   nav_guides: Guías

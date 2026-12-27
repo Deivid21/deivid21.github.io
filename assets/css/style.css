@@ -862,3 +862,22 @@ html.intro body { overflow: hidden; }
   .build .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
   .build-dl { grid-column: 1 / -1; justify-content: center; padding-top: 8px; padding-bottom: 8px; }
 }
+
+/* ── Recent builds row on the Devices page ─────────────── */
+.recent { margin-bottom: 36px; }
+.recent-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.recent-head h2 { margin: 0; font-size: 1.4rem; }
+.recent-head .btn { flex: none; padding: 7px 18px; font-size: .88rem; }
+.recent-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.recent-row li:nth-child(n + 5) { display: none; }
+.recent-card { display: flex; align-items: center; gap: 14px; height: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--text); font-size: .88rem; transition: border-color .2s ease, background .2s ease; }
+.recent-card:hover { border-color: var(--accent); background: var(--card-hover); text-decoration: none; }
+.recent-card img { flex: none; width: 46px; height: 76px; object-fit: contain; }
+.recent-info { display: grid; gap: 1px; min-width: 0; }
+.recent-info strong { overflow: hidden; font-size: .98rem; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1000px) {  /* swipe sideways, up to the screen edges */
+  .recent-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 258px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .recent-row::-webkit-scrollbar { display: none; }
+  .recent-row li:nth-child(n + 5) { display: block; }
+  .recent-row li { scroll-snap-align: start; }
+}

@@ -1,0 +1,45 @@
+{%- comment -%}
+  For more Support see: https://t.me/Deivid21Hub
+
+  Copyright (C) 2017 - 2026 Deivid Ignacio Parra (Deivid21)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+{%- endcomment -%}
+{% comment %} Row with the newest builds from the device files; the full list is on the Builds page {% endcomment %}
+{% assign t = site.data.i18n.en %}
+{% assign entries = "" | split: "" %}
+{% for d in site.devices %}{% for rom in d.roms %}{% if rom.released == false or rom.archived or rom.status == "discontinued" or rom.date == nil %}{% continue %}{% endif %}{% assign type = rom.type | default: "official" %}{% capture card_id %}{% include rom-id.html rom=rom type=type %}{% endcapture %}{% assign card_id = card_id | strip %}{% assign img = d.image | default: d.codename %}{% assign day = rom.date | date: "%Y-%m-%d" %}{% capture entry %}{{ day }}|{{ d.codename }}|{{ d.name }}|{{ d.url | relative_url }}#{{ card_id }}|{{ img }}|{{ rom.name }} {{ rom.version }}|{{ rom.android }}|{{ type }}{% endcapture %}{% assign entries = entries | push: entry %}{% endfor %}{% endfor %}
+{% assign entries = entries | sort | reverse %}
+{% if entries.size > 0 %}
+<section class="recent" aria-labelledby="recent-title">
+  <div class="recent-head">
+    <h2 id="recent-title" data-i18n="recent_builds">{{ t.recent_builds }}</h2>
+    <a class="btn btn-ghost" href="{{ '/builds/' | relative_url }}" data-i18n="see_more">{{ t.see_more }}</a>
+  </div>
+  <ul class="recent-row">
+    {% for entry in entries limit: 8 %}{% assign f = entry | split: "|" %}
+    <li>
+      <a class="recent-card" href="{{ f[3] }}">
+        <img src="{{ site.lineage_img }}{{ f[4] }}.png" alt="" loading="lazy" decoding="async" data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
+        <span class="recent-info">
+          <strong>{{ f[2] }}</strong>
+          <span>{{ f[5] }}</span>
+          <span class="muted">{{ f[0] }}</span>
+          <span class="tags">{% if f[6] != "" %}<span class="tag">A{{ f[6] }}</span>{% endif %}{% if f[7] == "test" %}<span class="tag tag-soon" data-i18n="builds_tag_test">{{ t.builds_tag_test }}</span>{% else %}<span class="tag tag-ok" data-i18n="builds_tag_official">{{ t.builds_tag_official }}</span>{% endif %}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
