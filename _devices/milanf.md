@@ -25,27 +25,27 @@ roms:
     android: 17
     version: "24.0"
     status: active
-    date: 2026-12-09
-    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/lineage-24.0-20261209-UNOFFICIAL-milanf.zip
-    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261209-UNOFFICIAL-milanf
-    sha256: "6c621c9016239303fe7478ce26d01edcfb2b17c95209dfab2f071055b7341328"
+    date: 2026-12-26
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/lineage-24.0-20261226-UNOFFICIAL-milanf.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261226-UNOFFICIAL-milanf
+    sha256: "e93665e05c9889a8a8dc9fb255566a0e0f18c775abbfd8d776ccc1ad542290f9"
     filesize: "1.52 GB"
     security_patch: December 2026
     gapps: true
     forum: https://xdaforums.com/t/rom-17-official-lineageos-24-0-for-moto-g-stylus-5g-2022-milanf.4808881/
     files:
       - name: boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/boot.img
       - name: dtbo.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/dtbo.img
       - name: vbmeta.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/vbmeta.img
       - name: vbmeta_system.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/vbmeta_system.img
       - name: vendor_boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-milanf/vendor_boot.img
-    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302 and ext4 filesystem. Also reworked SurfaceFlinger props, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
-    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302 y sistema de archivos ext4. Además props de SurfaceFlinger reorganizadas, partición odm, ajustes de dalvik heap y LMKD según la RAM y Moto Camera 4 compilada desde prebuilts."
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-milanf/vendor_boot.img
+    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302, ext4 filesystem, a fix for the screen sometimes staying black and not turning off properly after locking and minimum and peak refresh rate options in Settings. Also reworked SurfaceFlinger props, audio props aligned with stock, Moto NN calibration for handset VoIP calls, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
+    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302, sistema de archivos ext4, corrección de la pantalla que a veces quedaba en negro y no se apagaba bien al bloquear y opciones de tasa de refresco mínima y máxima en Ajustes. Además: props de SurfaceFlinger reorganizadas, props de audio alineadas con las de stock, calibración Moto NN para llamadas VoIP por el auricular, partición odm, ajustes de dalvik heap y LMKD según la variante de RAM y Moto Camera 4 compilada desde prebuilts."
   - name: LineageOS
     archived: true
     android: 16

@@ -25,27 +25,27 @@ roms:
     android: 17
     version: "24.0"
     status: active
-    date: 2026-12-09
-    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/lineage-24.0-20261209-UNOFFICIAL-miami.zip
-    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261209-UNOFFICIAL-miami
-    sha256: "8e1b7b7755f103ca7715b87c6a1e127afd2f1f4711e28137bd958fb90c46a2d1"
+    date: 2026-12-26
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/lineage-24.0-20261226-UNOFFICIAL-miami.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261226-UNOFFICIAL-miami
+    sha256: "605a4c75ad415d6ce8b252c682be8a73a016f8b43d1608173d3eea5a7a8200c7"
     filesize: "1.51 GB"
     security_patch: December 2026
     gapps: true
     forum: https://xdaforums.com/t/rom-17-official-lineageos-24-0-for-motorola-edge-30-neo-miami.4808936/
     files:
       - name: boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/boot.img
       - name: dtbo.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/dtbo.img
       - name: vbmeta.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/vbmeta.img
       - name: vbmeta_system.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/vbmeta_system.img
       - name: vendor_boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-miami/vendor_boot.img
-    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302 and ext4 filesystem. Also reworked SurfaceFlinger props, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
-    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302 y sistema de archivos ext4. Además props de SurfaceFlinger reorganizadas, partición odm, ajustes de dalvik heap y LMKD según la RAM y Moto Camera 4 compilada desde prebuilts."
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261226-UNOFFICIAL-miami/vendor_boot.img
+    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302, ext4 filesystem, notification LED support and minimum and peak refresh rate options in Settings. Also reworked SurfaceFlinger props, audio props aligned with stock, stock dual-mic Fluence for handset VoIP calls, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
+    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302, sistema de archivos ext4, soporte para el LED de notificaciones y opciones de tasa de refresco mínima y máxima en Ajustes. Además: props de SurfaceFlinger reorganizadas, props de audio alineadas con las de stock, Fluence de doble micrófono de stock para llamadas VoIP por el auricular, partición odm, ajustes de dalvik heap y LMKD según la variante de RAM y Moto Camera 4 compilada desde prebuilts."
   - name: LineageOS
     archived: true
     android: 16

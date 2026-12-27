@@ -25,27 +25,27 @@ roms:
     android: 17
     version: "24.0"
     status: active
-    date: 2026-12-09
-    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/lineage-24.0-20261209-UNOFFICIAL-rhodep.zip
-    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261209-UNOFFICIAL-rhodep
-    sha256: "43efa512dc9ba7946ca6170292ae73fa968aa39a72cca3afe71ecb8d4ede768e"
+    date: 2026-12-27
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/lineage-24.0-20261227-UNOFFICIAL-rhodep.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-24.0-20261227-UNOFFICIAL-rhodep
+    sha256: "6b96d665c4e6ca8b00e2170c58385448e38f2c280ba9d8a3b710680ead90b2c9"
     filesize: "1.47 GB"
     security_patch: December 2026
     gapps: true
     forum: https://xdaforums.com/t/rom-17-official-lineageos-24-0-for-moto-g82-5g-moto-g71s-rhodep.4808884/
     files:
       - name: boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/boot.img
       - name: dtbo.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/dtbo.img
       - name: vbmeta.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/vbmeta.img
       - name: vbmeta_system.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/vbmeta_system.img
       - name: vendor_boot.img
-        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261209-UNOFFICIAL-rhodep/vendor_boot.img
-    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302 and ext4 filesystem. Also reworked SurfaceFlinger props, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
-    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302 y sistema de archivos ext4. Además props de SurfaceFlinger reorganizadas, partición odm, ajustes de dalvik heap y LMKD según la RAM y Moto Camera 4 compilada desde prebuilts."
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-24.0-20261227-UNOFFICIAL-rhodep/vendor_boot.img
+    notes: "Test build: December 2026 security patch, SELinux enforcing, GApps (MindTheGapps) included, Linux kernel 5.4.302, ext4 filesystem and minimum and peak refresh rate options in Settings. Also reworked SurfaceFlinger props, audio props aligned with stock, Moto NN calibration for handset VoIP calls, odm partition, dalvik heap and LMKD settings per RAM variant and Moto Camera 4 built from prebuilt source."
+    notes_es: "Build de prueba: parche de seguridad de diciembre de 2026, SELinux enforcing, GApps (MindTheGapps) incluidas, kernel Linux 5.4.302, sistema de archivos ext4 y opciones de tasa de refresco mínima y máxima en Ajustes. Además: props de SurfaceFlinger reorganizadas, props de audio alineadas con las de stock, calibración Moto NN para llamadas VoIP por el auricular, partición odm, ajustes de dalvik heap y LMKD según la variante de RAM y Moto Camera 4 compilada desde prebuilts."
   - name: Evolution X
     android: 15
     version: "10.9"
