@@ -114,8 +114,6 @@ description: All the ROM builds for my devices in one place, newest first, with 
       {% assign type = rom.type | default: "official" %}
       {% capture card_id %}{% include rom-id.html rom=rom type=type %}{% endcapture %}
       {% assign group = type %}{% if rom.archived or rom.status == "discontinued" %}{% assign group = "archived" %}{% endif %}
-      {% if type == "official" %}{% assign links = site.rom_links[rom.name] %}{% else %}{% assign links = "" %}{% endif %}
-      {% assign dl = rom.download | default: links.download | replace: "{codename}", d.codename %}
       <li class="build" data-build data-rom="{{ rom.name | slugify }}" data-rom-name="{{ rom.name }}" data-codename="{{ d.codename }}" data-common="{{ d.common }}" data-group="{{ group }}" data-android="{{ rom.android }}" data-date="{% if rom.date %}{{ rom.date | date: '%Y-%m-%d' }}{% endif %}"{% unless rom.download %} data-live{% endunless %}
           data-index="{{ d.name }} | {{ d.aka | join: ' | ' }} | {{ d.codename }} | {{ d.platform }} | {{ d.common }} | {{ d.soc }} | {{ rom.name }} {{ rom.version }}">
         <img class="build-img" src="{{ site.lineage_img }}{{ d.image | default: d.codename }}.png" alt="" loading="lazy" decoding="async" data-fallback="{{ '/assets/img/device-placeholder.svg' | relative_url }}">
@@ -133,7 +131,7 @@ description: All the ROM builds for my devices in one place, newest first, with 
             {% if group == "archived" %}<span class="tag tag-plain" data-i18n="archived">{{ t.archived }}</span>{% endif %}
           </div>
         </div>
-        {% if dl != "" %}<a class="btn build-dl" href="{{ dl }}" target="_blank" rel="noopener" data-i18n="download">{{ t.download }}</a>{% endif %}
+        <a class="btn build-dl" href="{{ d.url | relative_url }}#{{ card_id | strip }}" data-i18n="download">{{ t.download }}</a>
       </li>
       {% endfor %}{% endfor %}
     </ul>
