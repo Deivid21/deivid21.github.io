@@ -452,6 +452,8 @@ pre.code { position: relative; margin: 10px 0 0; padding: 14px 16px; background:
 pre.code .copy { position: absolute; top: 8px; right: 8px; background: var(--card); }
 .note { margin-top: 14px; padding: 12px 16px; font-size: .93rem; border-left: 0; border-radius: 16px; background: var(--md-primary-container); color: var(--md-on-primary-container); }
 .note strong { display: block; margin-bottom: 2px; color: var(--accent); }
+.maintainer-note { margin: -12px 0 32px; }
+.maintainer-note strong { display: inline; }
 .note code, .block p code { background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
 
 /* ── Moto Camera page ───────────────────────────────── */

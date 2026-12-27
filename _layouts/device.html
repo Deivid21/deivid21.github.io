@@ -61,6 +61,13 @@ layout: default
     </div>
   </section>
 
+  {% comment %} maintainer: set on devices someone else maintains, where my builds are only the test ones {% endcomment %}
+  {% if page.maintainer %}
+  <div class="note maintainer-note" role="note">
+    <span data-lang="en">Maintained by <strong>{{ page.maintainer }}</strong>. I maintain its common tree{% if cm %} ({{ cm.name }}){% endif %} and publish test builds for this device.</span>
+    <span data-lang="es">Mantenido por <strong>{{ page.maintainer }}</strong>. Yo mantengo su árbol común{% if cm %} ({{ cm.name }}){% endif %} y publico builds de prueba para este equipo.</span>
+  </div>
+  {% endif %}
   {% if page.warning %}
   <div class="warning" role="note"><strong>⚠</strong> <span{% if page.warning_es %} data-es="{{ page.warning_es | escape }}"{% endif %}>{{ page.warning }}</span></div>
   {% endif %}

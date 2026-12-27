@@ -65,7 +65,7 @@ en:
   donate_thanks: Thank you for your support! ❤
   eyebrow: Custom ROMs · Firmware · Resources
   devices_title: Devices
-  devices_lead: Every Motorola device I maintain, grouped by common tree. Pick yours to see its downloads, changelogs and guides.
+  devices_lead: The Motorola devices I maintain or make builds for, grouped by common tree. Pick yours to see its downloads, changelogs and guides.
   stat_device: device
   stat_devices: devices
   stat_active: active
@@ -90,6 +90,7 @@ en:
   no_results: No devices match your search or filters.
   active: Active
   discontinued: Discontinued
+  other_maintainer: Other maintainer
   archived: Archived
   in_development: In Development
   mc_search: Search by device, codename or repo…
@@ -207,7 +208,7 @@ es:
   donate_thanks: ¡Gracias por tu apoyo! ❤
   eyebrow: Custom ROMs · Firmware · Recursos
   devices_title: Dispositivos
-  devices_lead: Todos los dispositivos Motorola que mantengo, agrupados por árbol común. Elige el tuyo para ver sus descargas, changelogs y guías.
+  devices_lead: Los dispositivos Motorola que mantengo o para los que hago builds, agrupados por árbol común. Elige el tuyo para ver sus descargas, changelogs y guías.
   stat_device: dispositivo
   stat_devices: dispositivos
   stat_active: activos
@@ -232,6 +233,7 @@ es:
   no_results: Ningún dispositivo coincide con tu búsqueda o filtros.
   active: Activo
   discontinued: Descontinuado
+  other_maintainer: Otro maintainer
   archived: Archivada
   in_development: En desarrollo
   mc_search: Busca por dispositivo, codename o repo…
