@@ -166,6 +166,7 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: inherit;
   font-size: .95rem;
   border: 1px solid var(--accent);
   border-radius: 999px;
