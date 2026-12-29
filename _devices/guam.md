@@ -114,4 +114,104 @@ roms:
         url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20241226-nightly-guam-signed/vbmeta.img
     notes: "Last official LineageOS 21.0 nightly build (signed): December 2024 security patch, SELinux enforcing. No longer updated. Unmodified official nightly, mirrored for archival."
     notes_es: "Última nightly oficial de LineageOS 21.0 (firmada): parche de seguridad de diciembre de 2024, SELinux enforcing. Ya no se actualiza. Nightly oficial sin modificar, respaldada como archivo."
+  - name: Infinity X
+    type: unofficial
+    archived: true
+    android: 15
+    version: "2.7"
+    status: discontinued
+    date: 2025-04-27
+    download: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL
+    filesize: "1.95 GB"
+    security_patch: April 2025
+    gapps: true
+    forum: https://xdaforums.com/t/rom-15-unofficial-project-infinity-x-v2-7-for-moto-e7-plus-guam-20250427.4733658/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL/recovery.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-guam-20250427-1926-GAPPS-UNOFFICIAL/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with release keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con release keys. Ya no se actualiza."
+  - name: LineageOS
+    type: unofficial
+    archived: true
+    android: 14
+    version: "21.0"
+    status: discontinued
+    date: 2025-02-20
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/lineage-21.0-20250220-UNOFFICIAL-guam.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-21.0-20250220-UNOFFICIAL-guam
+    filesize: "1.05 GB"
+    security_patch: February 2025
+    gapps: false
+    forum: https://xdaforums.com/t/rom-unofficial-lineageos-21-0-for-moto-e7-plus-guam-20250220.4719849/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-guam/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with dev-keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con dev-keys. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.6"
+    status: discontinued
+    date: 2024-11-24
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/EvolutionX-14.0-20241124-guam-v9.6-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241124-guam-v9.6-Unofficial
+    filesize: "1.80 GB"
+    security_patch: November 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-guam-v9.6-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.5"
+    status: discontinued
+    date: 2024-10-13
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/EvolutionX-14.0-20241013-guam-v9.5-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241013-guam-v9.5-Unofficial
+    filesize: "1.81 GB"
+    security_patch: October 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-guam-v9.5-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
 ---

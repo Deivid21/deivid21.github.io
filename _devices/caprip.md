@@ -172,4 +172,154 @@ roms:
         url: https://github.com/Deivid21/RELEASES/releases/download/lineage-20.0-20230630-nightly-caprip-signed/vendor_boot.img
     notes: "Last official LineageOS 20.0 nightly build (signed): June 2023 security patch, SELinux enforcing. No longer updated. Unmodified official nightly, mirrored for archival."
     notes_es: "Última nightly oficial de LineageOS 20.0 (firmada): parche de seguridad de junio de 2023, SELinux enforcing. Ya no se actualiza. Nightly oficial sin modificar, respaldada como archivo."
+  - name: Infinity X
+    type: unofficial
+    archived: true
+    android: 15
+    version: "2.7"
+    status: discontinued
+    date: 2025-04-27
+    download: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL
+    filesize: "1.92 GB"
+    security_patch: April 2025
+    gapps: true
+    forum: https://xdaforums.com/t/rom-15-unofficial-project-infinity-x-v2-7-for-moto-g30-caprip-20250527.4733469/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/dtbo.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/vbmeta.img
+      - name: vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/vbmeta_system.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-caprip-20250427-0940-GAPPS-UNOFFICIAL/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with release keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con release keys. Ya no se actualiza."
+  - name: LineageOS
+    type: unofficial
+    archived: true
+    android: 14
+    version: "21.0"
+    status: discontinued
+    date: 2025-02-20
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/lineage-21.0-20250220-UNOFFICIAL-caprip.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-21.0-20250220-UNOFFICIAL-caprip
+    filesize: "1.05 GB"
+    security_patch: February 2025
+    gapps: false
+    forum: https://xdaforums.com/t/rom-unofficial-lineageos-21-0-for-moto-g30-caprip-20250220.4719854/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/dtbo.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/vbmeta.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-caprip/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with dev-keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con dev-keys. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.6"
+    status: discontinued
+    date: 2024-11-24
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial
+    filesize: "1.77 GB"
+    security_patch: November 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/dtbo.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/vbmeta.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241124-caprip-v9.6-Unofficial/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.5"
+    status: discontinued
+    date: 2024-10-13
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial
+    filesize: "1.78 GB"
+    security_patch: October 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial/dtbo.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial/super_empty.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-caprip-v9.5-Unofficial/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.4"
+    status: discontinued
+    date: 2024-09-09
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial
+    filesize: "1.78 GB"
+    security_patch: September 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/dtbo.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/vbmeta.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-caprip-v9.4-Unofficial/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.3"
+    status: discontinued
+    date: 2024-08-12
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial
+    filesize: "1.57 GB"
+    security_patch: August 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/dtbo.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/vbmeta.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240812-caprip-v9.3-Unofficial/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
 ---

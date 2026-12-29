@@ -138,4 +138,154 @@ roms:
         url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20241228-nightly-cebu-signed/vbmeta.img
     notes: "Last official LineageOS 21.0 nightly build (signed): December 2024 security patch, SELinux enforcing. No longer updated. Unmodified official nightly, mirrored for archival."
     notes_es: "Última nightly oficial de LineageOS 21.0 (firmada): parche de seguridad de diciembre de 2024, SELinux enforcing. Ya no se actualiza. Nightly oficial sin modificar, respaldada como archivo."
+  - name: Infinity X
+    type: unofficial
+    archived: true
+    android: 15
+    version: "2.7"
+    status: discontinued
+    date: 2025-04-25
+    download: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL
+    filesize: "1.96 GB"
+    security_patch: April 2025
+    gapps: true
+    forum: https://xdaforums.com/t/rom-15-unofficial-project-infinity-x-v2-7-for-moto-g9-power-cebu-20250425.4733346/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL/recovery.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-cebu-20250425-1552-GAPPS-UNOFFICIAL/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with release keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con release keys. Ya no se actualiza."
+  - name: LineageOS
+    type: unofficial
+    archived: true
+    android: 14
+    version: "21.0"
+    status: discontinued
+    date: 2025-02-20
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/lineage-21.0-20250220-UNOFFICIAL-cebu.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-21.0-20250220-UNOFFICIAL-cebu
+    filesize: "1.06 GB"
+    security_patch: February 2025
+    gapps: false
+    forum: https://xdaforums.com/t/rom-unofficial-lineageos-21-0-for-moto-g9-power-cebu-20250220.4683486/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-21.0-20250220-UNOFFICIAL-cebu/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with dev-keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con dev-keys. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.6"
+    status: discontinued
+    date: 2024-11-23
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial
+    filesize: "1.79 GB"
+    security_patch: November 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241123-cebu-v9.6-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.5"
+    status: discontinued
+    date: 2024-10-13
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial
+    filesize: "1.79 GB"
+    security_patch: October 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20241013-cebu-v9.5-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.4"
+    status: discontinued
+    date: 2024-09-09
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial
+    filesize: "1.79 GB"
+    security_patch: September 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240909-cebu-v9.4-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
+  - name: Evolution X
+    type: unofficial
+    archived: true
+    android: 14
+    version: "9.3"
+    status: discontinued
+    date: 2024-08-13
+    download: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial
+    filesize: "1.53 GB"
+    security_patch: August 2024
+    gapps: true
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/dtbo.img
+      - name: recovery.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/recovery.img
+      - name: super_empty.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/super_empty.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/EvolutionX-14.0-20240813-cebu-v9.3-Unofficial/vbmeta.img
+    notes: "Unofficial build: SELinux enforcing. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing. Ya no se actualiza."
 ---

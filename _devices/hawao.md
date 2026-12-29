@@ -171,4 +171,30 @@ roms:
         url: https://github.com/Deivid21/RELEASES/releases/download/lineage-20.0-20240213-nightly-hawao-signed/vendor_boot.img
     notes: "Last official LineageOS 20.0 nightly build (signed): January 2024 security patch, SELinux enforcing. No longer updated. Unmodified official nightly, mirrored for archival."
     notes_es: "Última nightly oficial de LineageOS 20.0 (firmada): parche de seguridad de enero de 2024, SELinux enforcing. Ya no se actualiza. Nightly oficial sin modificar, respaldada como archivo."
+  - name: Infinity X
+    type: unofficial
+    archived: true
+    android: 15
+    version: "2.7"
+    status: discontinued
+    date: 2025-04-27
+    download: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL
+    filesize: "1.92 GB"
+    security_patch: April 2025
+    gapps: true
+    forum: https://xdaforums.com/t/rom-15-unofficial-project-infinity-x-v2-7-for-moto-g42-hawao-20250527.4733471/
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/dtbo.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/vbmeta.img
+      - name: vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/vbmeta_system.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/Project_Infinity-X-2.7-hawao-20250427-1012-GAPPS-UNOFFICIAL/vendor_boot.img
+    notes: "Unofficial build: SELinux enforcing, Linux kernel 4.19.325, signed with release keys. No longer updated."
+    notes_es: "Build no oficial: SELinux enforcing, kernel Linux 4.19.325, firmada con release keys. Ya no se actualiza."
 ---

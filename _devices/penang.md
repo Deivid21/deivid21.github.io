@@ -70,4 +70,28 @@ roms:
         url: https://cdn.evolution-x.org/penang/15/vendor_boot/vendor_boot.img
     notes: "Last official Evolution X build for Android 15. No longer updated."
     notes_es: "Última build oficial de Evolution X para Android 15. Ya no se actualiza."
+  - name: LineageOS
+    type: unofficial
+    archived: true
+    android: 15
+    version: "22.2"
+    status: discontinued
+    date: 2025-08-17
+    download: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/lineage-22.2-20250817-UNOFFICIAL-penang.zip
+    changelog: https://github.com/Deivid21/RELEASES/releases/tag/lineage-22.2-20250817-UNOFFICIAL-penang
+    sha256: "e616102e939c99a2a0a6326196f99f6940e1196eda7acdd821ee566cdcbe27f0"
+    filesize: "1.02 GB"
+    files:
+      - name: boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/boot.img
+      - name: dtbo.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/dtbo.img
+      - name: vbmeta.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/vbmeta.img
+      - name: vbmeta_system.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/vbmeta_system.img
+      - name: vendor_boot.img
+        url: https://github.com/Deivid21/RELEASES/releases/download/lineage-22.2-20250817-UNOFFICIAL-penang/vendor_boot.img
+    notes: "Unofficial build. No longer updated."
+    notes_es: "Build no oficial. Ya no se actualiza."
 ---
