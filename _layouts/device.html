@@ -40,7 +40,7 @@ layout: default
       <h1>{{ page.name }}</h1>
       {% if page.aka %}<p class="aka big">{{ page.aka | join: " · " }}</p>{% endif %}
       <code class="codename big">{{ page.codename }}</code>
-      {% assign page_released = page.roms | where_exp: "r", "r.released != false" %}
+      {% assign page_released = page.roms | where_exp: "r", "r.released != false" | where_exp: 'r', 'r.type != "unofficial"' %}
       {% if page.stage == "coming-soon" %}<span class="tag tag-soon" data-i18n="coming_soon">{{ t.coming_soon }}</span>{% elsif page_released.size == 0 %}<span class="tag tag-dev" data-i18n="in_development">{{ t.in_development }}</span>{% endif %}
 
       {% assign gpu = page.gpu | default: site.data.socs[page.soc] %}
@@ -82,6 +82,8 @@ layout: default
     {% for rom in page.roms %}{% assign rg = rom.type | default: "official" %}{% if rom.archived or rom.status == "discontinued" %}{% assign rg = "archive" %}{% endif %}{% if rg == group %}{% assign group_roms = group_roms | push: rom %}{% endif %}{% endfor %}
     {% if group_roms.size > 0 %}
     {% if group == "archive" %}
+    {% comment %} Newest Android first and, for each version, newest build first {% endcomment %}
+    {% assign sorted = "" | split: "" %}{% for v in (10..25) reversed %}{% assign of_version = group_roms | where: "android", v | sort: "date" | reverse %}{% assign sorted = sorted | concat: of_version %}{% endfor %}{% assign group_roms = sorted %}{% assign heading = "" %}
     <details class="rom-archive">
       <summary><span data-i18n="archived_builds">{{ t.archived_builds }}</span> <span class="count">{{ group_roms.size }}</span><span class="rom-chevron" aria-hidden="true"></span></summary>
     {% endif %}
@@ -95,14 +97,15 @@ layout: default
       {% assign soon = false %}{% if rom.released == false %}{% assign soon = true %}{% endif %}
       {% assign st = rom.status | downcase %}
       {% capture card_id %}{% include rom-id.html rom=rom type=type %}{% endcapture %}
+      {% if group == "archive" and rom.android != heading %}{% assign heading = rom.android %}<h3 class="archive-android">Android {{ rom.android }}</h3>{% endif %}
       <details class="rom{% if soon %} rom-soon{% endif %}{% if rom.archived %} rom-archived{% endif %}" id="{{ card_id | strip }}" data-rom="{{ rom.name | slugify }}" data-rom-name="{{ rom.name }}" data-type="{{ type }}" data-codename="{{ page.codename }}"{% if type == "official" and rom.download %} data-static{% endif %}{% if rom.android %} data-android="{{ rom.android }}"{% endif %}>
         <summary class="rom-head">
           <div class="rom-title">
-            <h3>{{ rom.name }} <span data-i18n="{{ type_key }}">{{ t[type_key] }}</span></h3>
+            <h3>{{ rom.name }} {% if group == "archive" and rom.version %}{{ rom.version }}{% else %}<span data-i18n="{{ type_key }}">{{ t[type_key] }}</span>{% endif %}</h3>
             <div class="tags">
               <span class="tag" data-field="android-tag"{% unless rom.android %} hidden{% endunless %}>Android <span data-field="android">{{ rom.android }}</span></span>
               <span class="tag tag-dev" data-field="soon" data-i18n="in_development"{% unless soon %} hidden{% endunless %}>{{ t.in_development }}</span>
-              {% if rom.archived or rom.status == "discontinued" %}<span class="tag tag-plain" data-i18n="archived">{{ t.archived }}</span>{% endif %}
+              {% if group == "archive" %}{% assign tag_key = "builds_tag_" | append: type %}<span class="tag tag-plain" data-i18n="{{ tag_key }}">{{ t[tag_key] }}</span>{% if rom.date %}<span class="tag tag-plain">{{ rom.date | date: "%Y-%m-%d" }}</span>{% endif %}{% endif %}
               {% if rom.variant %}<span class="tag">{{ rom.variant }}</span>{% endif %}
             </div>
           </div>

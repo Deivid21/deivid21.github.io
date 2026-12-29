@@ -22,8 +22,8 @@ permalink: /search.json
 {%- assign t = site.data.i18n.en -%}
 {%- assign es = site.data.i18n.es -%}
 [
-{"k":"page","t":{{ t.nav_devices | jsonify }},"te":{{ es.nav_devices | jsonify }},"u":{{ '/devices/' | relative_url | jsonify }},"x":"Deivid21 Hub ROMs LineageOS Evolution X downloads builds descargas dispositivos"},
-{"k":"page","t":{{ t.nav_builds | jsonify }},"te":{{ es.nav_builds | jsonify }},"u":{{ '/builds/' | relative_url | jsonify }},"x":"builds latest downloads official test archived ROMs LineageOS Evolution X últimas descargas oficiales de prueba archivadas"},
+{"k":"page","t":{{ t.nav_devices | jsonify }},"te":{{ es.nav_devices | jsonify }},"u":{{ '/devices/' | relative_url | jsonify }},"x":"Deivid21 Hub ROMs LineageOS Evolution X Infinity X downloads builds descargas dispositivos"},
+{"k":"page","t":{{ t.nav_builds | jsonify }},"te":{{ es.nav_builds | jsonify }},"u":{{ '/builds/' | relative_url | jsonify }},"x":"builds latest downloads official test unofficial archived ROMs LineageOS Evolution X Infinity X últimas descargas oficiales de prueba no oficiales archivadas"},
 {"k":"page","t":{{ t.nav_guides | jsonify }},"te":{{ es.nav_guides | jsonify }},"u":{{ '/guides/' | relative_url | jsonify }},"x":"guides tutorials how to guías tutoriales cómo"},
 {"k":"page","t":"Moto Camera","u":{{ '/moto-camera/' | relative_url | jsonify }},"x":"Moto Camera prebuilt MotCamera camera cámara repos GitLab"},
 {"k":"page","t":{{ t.nav_donate | jsonify }},"te":{{ es.nav_donate | jsonify }},"u":{{ '/donate/' | relative_url | jsonify }},"x":"donate support GitHub Sponsors PayPal donar apoyar"},
@@ -32,7 +32,7 @@ permalink: /search.json
 {"k":"page","t":"Ley del Caos","u":"https://leydelcaos.com/","x":"band metal roadie banda"}
 {%- for d in site.devices -%}
   {%- capture sub %}{{ d.codename }}{% if d.soc %} · {{ d.soc }}{% endif %}{% endcapture -%}
-  {%- capture x %}{{ d.vendor }} {{ d.aka | join: ' ' }} {{ d.platform }} {{ d.common }} {% for r in d.roms %}{{ r.name }} {% endfor %}{% endcapture -%}
+  {%- capture x %}{{ d.vendor }} {{ d.aka | join: ' ' }} {{ d.platform }} {{ d.common }} {% assign rom_names = d.roms | map: 'name' | uniq %}{{ rom_names | join: ' ' }}{% endcapture -%}
 ,{"k":"device","t":{{ d.name | jsonify }},"s":{{ sub | jsonify }},"u":{{ d.url | relative_url | jsonify }},"x":{{ x | normalize_whitespace | jsonify }}}
 {%- endfor -%}
 {%- assign guides = site.guides | sort: "order" -%}

@@ -304,6 +304,8 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
 .rom-archive > summary .rom-chevron { margin-left: auto; margin-right: 4px; }
 .rom-archive > summary .count { font-family: var(--mono); font-size: .85em; opacity: .7; }
 .rom-archive[open] > summary { margin-bottom: 14px; }
+.archive-android { margin: 14px 4px 0; color: var(--muted); font-size: 1rem; }
+.archive-android:first-child { margin-top: 4px; }
 .rom-archive[open] > summary .rom-chevron { transform: rotate(-135deg); }
 .rom { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
 .rom-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }

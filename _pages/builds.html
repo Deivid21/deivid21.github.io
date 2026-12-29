@@ -127,7 +127,7 @@ description: All the ROM builds for my devices in one place, newest first, with 
           </p>
           <div class="tags">
             <span class="tag" data-field="android-tag"{% unless rom.android %} hidden{% endunless %}>Android <span data-field="android">{{ rom.android }}</span></span>
-            {% if type == "test" %}<span class="tag tag-soon" data-i18n="builds_tag_test">{{ t.builds_tag_test }}</span>{% else %}<span class="tag tag-ok" data-i18n="builds_tag_official">{{ t.builds_tag_official }}</span>{% endif %}
+            {% if type == "test" %}<span class="tag tag-soon" data-i18n="builds_tag_test">{{ t.builds_tag_test }}</span>{% elsif type == "unofficial" %}<span class="tag tag-soon" data-i18n="builds_tag_unofficial">{{ t.builds_tag_unofficial }}</span>{% else %}<span class="tag tag-ok" data-i18n="builds_tag_official">{{ t.builds_tag_official }}</span>{% endif %}
             {% if group == "archived" %}<span class="tag tag-plain" data-i18n="archived">{{ t.archived }}</span>{% endif %}
           </div>
         </div>

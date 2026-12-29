@@ -23,7 +23,7 @@ description: The Motorola devices I maintain or make builds for, with official a
 {%- endcomment -%}
 {% assign t = site.data.i18n.en %}
 {% comment %} Active = maintained, development started and at least one published ROM {% endcomment %}
-{% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
+{% assign active = "" | split: "" %}{% for d in site.devices %}{% if d.maintained and d.stage != "coming-soon" %}{% assign rel = d.roms | where_exp: "r", "r.released != false" | where_exp: 'r', 'r.type != "unofficial"' %}{% if rel.size > 0 %}{% assign active = active | push: d %}{% endif %}{% endif %}{% endfor %}
 <section class="hero hero-compact">
   <div class="container hero-grid">
     <img class="hero-art" src="{{ '/assets/img/devices-hero.svg' | relative_url }}" alt="" width="440" height="300">
@@ -90,6 +90,7 @@ description: The Motorola devices I maintain or make builds for, with official a
           <button class="chip active" data-value="all" type="button"><span data-i18n="filter_all">{{ t.filter_all }}</span></button>
           <button class="chip" data-value="lineageos" type="button">LineageOS</button>
           <button class="chip" data-value="evolution-x" type="button">Evolution X</button>
+          <button class="chip" data-value="infinity-x" type="button">Infinity X</button>
         </div>
       </div>
 
