@@ -27,10 +27,24 @@
     if (theme === 'light' || theme === 'dark') d.dataset.theme = theme;
   } catch (e) { /* storage blocked: keep the defaults */ }
 
+  // The installed app opens on Devices. Apps installed before that was set in the manifest still
+  // open on the home page, so send them there, only when the app opens (the logo still goes home)
+  let appStart = false;
+  try {
+    const app = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (app && location.pathname === '/' && !document.referrer && !sessionStorage.getItem('app-start')) {
+      sessionStorage.setItem('app-start', 'moved');
+      location.replace('/devices/');
+      return;
+    }
+    appStart = sessionStorage.getItem('app-start') === 'moved';
+    if (app) sessionStorage.setItem('app-start', 'done');
+  } catch (e) { /* no sessionStorage: stay on this page */ }
+
   // Intro: only when the visitor comes from outside the site (a shared link, a search…), once per tab
   try {
     const ref = document.referrer;
-    const fromOutside = !ref || new URL(ref).host !== location.host;
+    const fromOutside = appStart || !ref || new URL(ref).host !== location.host;
     const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (fromOutside && !reduced && !sessionStorage.getItem('intro')) {
       d.classList.add('intro');

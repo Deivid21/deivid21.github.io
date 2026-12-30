@@ -4,7 +4,7 @@
   "description": "Developer, Electronics Technician and LineageOS maintainer. Projects, custom ROMs and resources for Motorola devices.",
   "lang": "en",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/devices/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0b1517",
@@ -15,7 +15,7 @@
     { "src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Devices", "url": "/devices/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Builds", "url": "/builds/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] },
     { "name": "Guides", "url": "/guides/", "icons": [{ "src": "/assets/img/icon-192.png", "sizes": "192x192" }] }
   ]
 }
