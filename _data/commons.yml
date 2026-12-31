@@ -1,5 +1,5 @@
 # Common device trees. The id must match each device's `common` field.
-# This list order is the order of the sections on the home page.
+# This list order is the order of the sections on the Devices page.
 # Optional per common: tree: https://... (shown on every device of that common)
 
 - id: msm8953

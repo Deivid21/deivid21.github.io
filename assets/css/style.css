@@ -151,16 +151,6 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
   .hero-text { grid-row: 2; }
 }
 
-/* Home: big logo next to the title (above it on phones) */
-.home-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
-.home-logo { grid-column: 2; grid-row: 1; width: clamp(160px, 22vw, 240px); height: auto; filter: drop-shadow(0 12px 32px rgba(0, 151, 167, .35)); }
-.home-hero-text { grid-column: 1; grid-row: 1; }
-@media (max-width: 720px) {
-  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .home-logo { grid-column: 1; width: 120px; }
-  .home-hero-text { grid-row: 2; }
-}
-
 /* ── Buttons / tags ─────────────────────────────────── */
 .btn {
   display: inline-flex;
@@ -168,11 +158,10 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
   gap: 6px;
   font-family: inherit;
   font-size: .95rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--md-primary);
   border-radius: 999px;
   padding: 10px 24px;
   background: var(--md-primary);
-  border-color: var(--md-primary);
   color: var(--md-on-primary);
   font-weight: 500;
   letter-spacing: .01em;
@@ -244,10 +233,9 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
   font-size: .88rem;
   font-weight: 500;
   cursor: pointer;
-  border: 1px solid var(--border);
+  border: 1px solid var(--md-outline-variant);
   border-radius: 8px;
   background: transparent;
-  border-color: var(--md-outline-variant);
   color: var(--md-on-variant);
   padding: 6px 16px;
 }
@@ -313,7 +301,7 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
 .rom-actions { display: flex; gap: 8px; }
 .hash { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 12px; background: var(--bg-soft); border-radius: 8px; overflow: hidden; }
 .hash code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: .8rem; }
-.copy { font: inherit; font-size: .8rem; cursor: pointer; background: none; border: 1px solid var(--border); color: var(--text); padding: 3px 10px; border-radius: 999px; border-color: var(--md-outline); }
+.copy { font: inherit; font-size: .8rem; cursor: pointer; background: none; border: 1px solid var(--md-outline); color: var(--text); padding: 3px 10px; border-radius: 999px; }
 .copy:hover { border-color: var(--accent); }
 .rom-notes { margin: 12px 0 0; color: var(--muted); font-size: .93rem; }
 .extras { padding-left: 20px; }
@@ -362,8 +350,6 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
 
 /* ── Icons ──────────────────────────────────────────── */
 .icon { width: 1em; height: 1em; flex: none; }
-
-/* ── Donate button (header) ─────────────────────────── */
 
 /* ── Donate page ────────────────────────────────────── */
 .donate-hero {
@@ -414,11 +400,11 @@ html[data-theme="dark"] .theme-toggle .ic-dark { display: block; }
 .brand img { flex: none; }
 
 /* ── Collapsible ROM cards ──────────────────────────── */
-details.rom { padding: 0; }
+details.rom { padding: 0; scroll-margin-top: 80px; }
 details.rom > summary { flex-wrap: nowrap; list-style: none; cursor: pointer; padding: 18px 20px; border-radius: 24px; }
 details.rom > summary::-webkit-details-marker { display: none; }
 details.rom > summary:hover { background: var(--card-hover); }
-details.rom[open] > summary { border-bottom: 1px solid var(--border); border-bottom-color: var(--md-outline-variant); border-radius: 24px 24px 0 0; }
+details.rom[open] > summary { border-bottom: 1px solid var(--md-outline-variant); border-radius: 24px 24px 0 0; }
 .rom-title { flex: 1; min-width: 0; }
 .rom-chevron { width: 10px; height: 10px; flex: none; margin-left: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s ease; }
 details.rom[open] .rom-chevron { transform: rotate(-135deg); }
@@ -493,12 +479,9 @@ pre.code .copy { position: absolute; top: 8px; right: 8px; background: var(--car
 @media (max-width: 720px) {
   .mc-support { flex-direction: column; align-items: flex-start; }
   .mc-steps > li { padding-left: 40px; }
-}
-@media (max-width: 720px) {
   .nav-links { gap: 2px; }
   .lang-toggle, .theme-toggle { margin-left: 2px; }
 }
-.stats strong code { font-size: .8em; }
 @media (max-width: 420px) {
   .site-header .container { width: calc(100% - 24px); }
   .nav { gap: 8px; }
@@ -588,7 +571,6 @@ pre.code .copy { position: absolute; top: 8px; right: 8px; background: var(--car
 .rom-share { display: flex; justify-content: flex-end; padding: 0 20px 14px; }
 .copy-link { font: inherit; font-size: .82rem; cursor: pointer; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 4px 10px; }
 .copy-link:hover { color: var(--text); border-color: var(--accent); }
-details.rom { scroll-margin-top: 80px; }
 details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); transition: box-shadow .3s ease, border-color .3s ease; }
 
 /* ── Legal page ─────────────────────────────────────── */
@@ -674,7 +656,7 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 .about-links svg { width: 18px; height: 18px; }
 @media (max-width: 720px) {
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: start; }
-  }
+}
 
 /* Home: organizations I work at or contribute to */
 .orgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -741,7 +723,6 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
   background: var(--md-surface-high); border: 1px solid var(--border); border-radius: 20px;
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45);
 }
-.settings-panel[hidden] { display: none; }
 .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 12px; font-size: .9rem; color: var(--muted); }
 .settings-row .theme-toggle, .settings-row .lang-toggle { margin: 0; background: var(--md-surface-highest); }
 
@@ -751,7 +732,6 @@ details.rom.rom-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(
 .search-toggle svg { width: 22px; height: 22px; }
 html.search-open body { overflow: hidden; }
 .search { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px; background: rgba(0, 0, 0, .5); backdrop-filter: blur(4px); }
-.search[hidden] { display: none; }
 .search-panel { width: min(640px, 100%); max-height: 75vh; display: flex; flex-direction: column; overflow: hidden; background: var(--md-surface-high); border: 1px solid var(--border); border-radius: 28px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .5); }
 .search-bar { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
 .search-bar .icon { width: 20px; height: 20px; color: var(--accent); flex: none; }
@@ -795,7 +775,7 @@ html.search-open body { overflow: hidden; }
 }
 
 /* ── Intro: the logo opens big and shrinks into the header logo ──
-   default.html adds html.intro when the visitor arrives from outside the site; main.js runs the move */
+   boot.js adds html.intro when the visitor arrives from outside the site; main.js runs the move */
 .intro-overlay { display: none; }
 html.intro .intro-overlay, .intro-overlay.is-done {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000;
@@ -832,7 +812,6 @@ html.intro body { overflow: hidden; }
 
 /* Install app button (side menu), shown only where the browser can install */
 .menu-install { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; border: 0; border-radius: 999px; background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
-.menu-install[hidden] { display: none; }
 .menu-install:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 .menu-install .icon { width: 22px; height: 22px; flex: none; }
 

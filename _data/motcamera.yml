@@ -16,7 +16,6 @@ common_repos:
   label: Moto Camera common
 - name: MotorolaSettingsProvider
   label: Motorola Settings Provider (required for the app to work)
-  label_es: Motorola Settings Provider (necesario para que la app funcione)
 - name: MotCameraAI-common
   label: Moto Camera AI common
 - name: MotoSignatureApp
