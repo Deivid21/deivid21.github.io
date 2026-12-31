@@ -24,8 +24,16 @@
 {%- endcomment %}
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://lineageos.org https://raw.githubusercontent.com; connect-src 'self' https://download.lineageos.org https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-{% if page.codename %}{% capture page_desc %}Downloads, build info and guides for the {{ page.name }} ({{ page.codename }}): official and test builds of LineageOS and Evolution X.{% endcapture %}{% capture page_img %}{{ site.lineage_img }}{{ page.image | default: page.codename }}.png{% endcapture %}{% else %}{% assign page_desc = page.description | default: site.description %}{% capture page_img %}{{ page.og_image | default: '/assets/img/social-card.jpg' | absolute_url }}{% endcapture %}{% endif %}
-{% if page.codename %}{% capture page_title %}{{ page.name }} ({{ page.codename }}){% endcapture %}{% else %}{% assign page_title = page.title %}{% endif %}
+{%- comment %} Title, description and image for link previews. Devices without a page on the LineageOS Wiki
+   have no photo there either, so they use the social card {% endcomment %}
+{%- assign page_title = page.title %}{% assign page_desc = page.description | default: site.description %}{% assign page_card = "summary_large_image" %}
+{%- capture page_img %}{{ page.og_image | default: '/assets/img/social-card.jpg' | absolute_url }}{% endcapture %}
+{%- if page.codename %}
+{%- capture page_title %}{{ page.name }} ({{ page.codename }}){% endcapture %}
+{%- assign rom_names = page.roms | where_exp: "r", "r.released != false" | map: "name" | uniq %}
+{%- if rom_names.size > 0 %}{% capture page_desc %}{{ rom_names | array_to_sentence_string }} builds for the {{ page_title }}, with downloads, build info and guides.{% endcapture %}{% else %}{% capture page_desc %}Device info and custom ROM status for the {{ page_title }}.{% endcapture %}{% endif %}
+{%- if site.data.lineage_wiki contains page.codename %}{% assign page_card = "summary" %}{% capture page_img %}{{ site.lineage_img }}{{ page.image | default: page.codename }}.png{% endcapture %}{% endif %}
+{%- endif %}
 <title>{% if page_title %}{{ page_title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page_desc | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -35,7 +43,7 @@
 <meta property="og:title" content="{{ page_title | default: site.title }}">
 <meta property="og:description" content="{{ page_desc | strip | escape }}">
 <meta property="og:image" content="{{ page_img | strip }}">
-<meta name="twitter:card" content="{% if page.codename %}summary{% else %}summary_large_image{% endif %}">
+<meta name="twitter:card" content="{{ page_card }}">
 <meta name="theme-color" content="#192123" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#e5f0f2" media="(prefers-color-scheme: light)">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
