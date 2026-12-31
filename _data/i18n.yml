@@ -85,6 +85,8 @@ en:
   sort_common: Common tree
   sort_name: Name (A–Z)
   sort_newest: Newest build
+  clear: Clear
+  close: Close
   clear_all: Clear all
   clear_filters: Clear filters
   results_count: "Showing {n} of {total} devices"
@@ -232,6 +234,8 @@ es:
   sort_common: Árbol común
   sort_name: Nombre (A–Z)
   sort_newest: Build más reciente
+  clear: Limpiar
+  close: Cerrar
   clear_all: Limpiar todo
   clear_filters: Limpiar filtros
   results_count: "Mostrando {n} de {total} dispositivos"

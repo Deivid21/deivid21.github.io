@@ -40,7 +40,7 @@ description_es: Instalación limpia desde firmware stock.
 
 <div class="install-pick">
   <h2><span data-lang="en">Your device</span><span data-lang="es">Tu dispositivo</span></h2>
-  <select id="install-device" aria-label="Device">
+  <select id="install-device" aria-label="Choose your device" data-i18n-label="install_pick">
     <option value="" data-i18n="install_pick">Choose your device…</option>
     {% for d in install_devices %}<option value="{{ d.codename }}">{{ d.name }} ({{ d.codename }})</option>
     {% endfor %}

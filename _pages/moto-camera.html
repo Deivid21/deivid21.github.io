@@ -62,7 +62,7 @@ og_image: /assets/img/projects/moto-camera.webp
       <span data-lang="en">Look up your codename to see which repo you need and what to set in your device makefile. Pick a device to get its setup below.</span>
       <span data-lang="es">Busca tu codename para ver qué repo necesitas y qué poner en el makefile de tu dispositivo. Elige uno para ver su configuración más abajo.</span>
     </p>
-    <input id="mc-search" class="mc-search" type="search" autocomplete="off" placeholder="{{ t.mc_search }}" data-i18n-placeholder="mc_search" aria-label="Search devices">
+    <input id="mc-search" class="mc-search" type="search" autocomplete="off" placeholder="{{ t.mc_search }}" data-i18n-placeholder="mc_search" aria-label="{{ t.mc_search }}" data-i18n-label="mc_search">
     <div class="mc-table-wrap mc-scroll">
       <table class="mc-table" id="mc-devices">
         <thead>
@@ -103,7 +103,7 @@ og_image: /assets/img/projects/moto-camera.webp
       <span data-lang="es">Elige tu dispositivo en la tabla de arriba, o tu versión de Android y su repo en el paso 2. Ejecuta los comandos desde la raíz del código de tu ROM.</span>
     </p>
     <p class="mc-selected" id="mc-selected" hidden></p>
-    <div class="mc-version-pick" role="tablist" aria-label="Android version">
+    <div class="mc-version-pick" role="group" aria-label="{{ t.filter_android }}" data-i18n-label="filter_android">
       {% for v in mc.versions %}<button type="button" class="chip{% if forloop.first %} active{% endif %}" data-version="{{ v.android }}">Android {{ v.android }} <span class="count">{{ v.branch }}</span></button>{% endfor %}
     </div>
 
@@ -122,7 +122,7 @@ git clone {{ gl }}{{ r.name }}.git -b {{ v.branch }} vendor/motorola/{{ r.name }
       <li>
         <h3><span data-lang="en">Clone the camera repos for your platform</span><span data-lang="es">Clona los repos de cámara de tu plataforma</span></h3>
         <p class="muted"><span data-lang="en">Pick only the one that matches your device. It includes the Moto Photo Editor and Moto Camera AI repos that platform needs.</span><span data-lang="es">Elige solo el que corresponde a tu dispositivo. Incluye los repos de Moto Photo Editor y Moto Camera AI que necesita esa plataforma.</span></p>
-        <div class="mc-repo-pick" role="tablist">
+        <div class="mc-repo-pick" role="group">
           {% for r in mc.repos %}<button type="button" class="chip{% if forloop.first %} active{% endif %}" data-repo="{{ r.name }}" data-versions="{{ r.android | join: ' ' }}">{{ r.name }}</button>{% endfor %}
         </div>
         {% for v in mc.versions %}{% for r in mc.repos %}{% if r.android contains v.android %}

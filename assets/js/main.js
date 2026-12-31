@@ -44,7 +44,7 @@ function applyLang(lang, remember = true) {
   // Interface strings from _data/i18n.yml
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-  document.querySelectorAll('[data-i18n-label]').forEach(el => { const l = t(el.dataset.i18nLabel); el.title = l; el.setAttribute('aria-label', l); });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => { const l = t(el.dataset.i18nLabel); if (el.title) el.title = l; el.setAttribute('aria-label', l); });
 
   // Per-item translations: data-es="…" (titles, notes, descriptions)
   document.querySelectorAll('[data-es]').forEach(el => {
@@ -962,8 +962,6 @@ document.querySelectorAll('pre.code').forEach(pre => {
   function open() {
     if (!box.hidden) return;
     lastFocus = document.activeElement;
-    input.placeholder = t('site_search_placeholder');
-    box.setAttribute('aria-label', t('search'));
     box.hidden = false;
     document.documentElement.classList.add('search-open');
     input.focus();
