@@ -59,6 +59,36 @@ document.getElementById('lang-toggle')?.addEventListener('click', () => {
 
 if (getLang() === 'es') applyLang('es', false);  // don't save it, so the system language keeps deciding
 
+// ── Shared helpers ──────────────────────────────────────
+// Fills {placeholders}: fmt('{n} builds', { n: 3 }) → "3 builds"
+const fmt = (text, vars) => text.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+// Text with a count; a single result uses the key ending in _one
+const count = (key, n) => fmt(t(n === 1 ? key + '_one' : key), { n });
+
+// Searches ignore case, accents, spaces and symbols: "g52", "Moto G 52" and "moto-g52" all match
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+// Every word has to be in one of the fields (already normalized). They are kept apart so
+// "fogos" doesn't match "fogo" followed by "sm4375". "android 17" counts as one word
+const searchMatches = (fields, query) =>
+  query.replace(/android\s+(?=\d)/gi, 'android').split(/\s+/).map(norm).filter(Boolean).every(w => fields.some(f => f.includes(w)));
+
+// Short notice at the bottom of the page
+const showToast = (() => {
+  let toast, timer;
+  return (text, ms = 1800) => {
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), ms);
+  };
+})();
+
 // Copy text to the clipboard and show a short confirmation on the button
 function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
   if (!navigator.clipboard || !text) return;
@@ -110,19 +140,12 @@ function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
   const DEFAULTS = { q: '', common: 'all', android: 'all', rom: 'all', status: 'all', sort: 'common' };
   const state = { ...DEFAULTS };
 
-  // Search ignores case, spaces and punctuation: "g52", "Moto G 52" and "moto-g52" all match
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9|]/g, '');
-  cards.forEach(c => {
-    c._home = c.parentElement;
-    c._index = norm(c.dataset.search);
-  });
-  const matches = (card, q) => {
-    if (!q.trim()) return true;
-    const words = q.trim().split(/\s+/).map(norm).filter(Boolean);
-    return words.every(w => card._index.includes(w)) || card._index.includes(norm(q));
-  };
+  cards.forEach(c => { c._home = c.parentElement; });
+  // Android goes apart because cards learn their live version after loading
+  function buildIndex() {
+    cards.forEach(c => { c._index = [...c.dataset.search.split('|'), 'android' + c.dataset.android, 'a' + c.dataset.android].map(norm); });
+  }
 
-  const fmt = (key, vars) => t(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
   const chipRows = [...panel.querySelectorAll('.chips[data-filter-key]')];
   const selects = [...panel.querySelectorAll('select[data-filter-key]')];
 
@@ -169,7 +192,7 @@ function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
 
   function apply() {
     const visible = cards.filter(c => {
-      const show = matches(c, state.q)
+      const show = searchMatches(c._index, state.q)
         && (state.common === 'all' || c.dataset.common === state.common)
         && (state.android === 'all' || c.dataset.android === state.android)
         && (state.rom === 'all' || c.dataset.roms.split(',').includes(state.rom))
@@ -192,8 +215,8 @@ function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
     }
 
     empty.hidden = visible.length > 0;
-    document.getElementById('results-count').textContent = fmt('results_count', { n: visible.length, total });
-    document.getElementById('filters-show').textContent = fmt('show_results', { n: visible.length });
+    document.getElementById('results-count').textContent = fmt(t('results_count'), { n: visible.length, total });
+    document.getElementById('filters-show').textContent = count('show_results', visible.length);
   }
 
   // Keep filters in the URL so a filtered view can be shared: /devices/?common=sm6375&rom=lineageos
@@ -264,13 +287,14 @@ function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
     if (e.key === '/' && document.activeElement !== search && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); search.focus(); }
   });
   document.getElementById('lang-toggle')?.addEventListener('click', () => { renderActive(); apply(); });
-  document.addEventListener('devices:android-updated', () => { buildAndroidChips(); update(); });
+  document.addEventListener('devices:android-updated', () => { buildIndex(); buildAndroidChips(); update(); });
 
   // Initial state from the URL (?common=…&rom=…) or an old-style #sm6225 link
   const params = new URLSearchParams(location.search);
   Object.keys(DEFAULTS).forEach(k => { if (params.has(k)) state[k] = params.get(k); });
   const hash = location.hash.slice(1);
   if (hash && panel.querySelector(`#f-common option[value="${CSS.escape(hash)}"]`)) state.common = hash;
+  buildIndex();
   buildAndroidChips();
   update();
 })();
@@ -281,20 +305,17 @@ function copyWithFeedback(btn, text, doneKey = 'copied', idleKey = 'copy') {
   if (!input) return;
   const items = [...document.querySelectorAll('[data-guide]')];
   const clear = document.getElementById('guide-search-clear');
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
-  items.forEach(li => { li._index = norm(li.dataset.search); });
-  const fmt = (key, vars) => t(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  items.forEach(li => { li._index = li.dataset.search.split('|').map(norm); });
   function apply() {
-    const words = input.value.trim().split(/\s+/).map(norm).filter(Boolean);
     let n = 0;
     items.forEach(li => {
-      const show = words.every(w => li._index.includes(w));
+      const show = searchMatches(li._index, input.value);
       li.hidden = !show;
       if (show) n++;
     });
     clear.hidden = !input.value;
     document.getElementById('guide-empty').hidden = n > 0;
-    document.getElementById('guide-count').textContent = fmt('guides_count', { n, total: items.length });
+    document.getElementById('guide-count').textContent = fmt(t('guides_count'), { n, total: items.length });
   }
   input.addEventListener('input', apply);
   clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
@@ -323,7 +344,6 @@ const officialBuild = (() => {
     if (!r.ok) throw new Error(r.status);
     return as === 'json' ? r.json() : r.text();
   }));
-  const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
   const lineageAndroid = v => String(parseInt(v, 10) - 7);  // lineage-24.0 → Android 17
 
   return {
@@ -455,7 +475,6 @@ const officialBuild = (() => {
   const loading = document.getElementById('builds-loading');
   const DEFAULTS = { q: '', type: 'current', common: 'all', android: 'all', rom: 'all', sort: 'newest' };
   const state = { ...DEFAULTS };
-  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 
   // boot.js swaps failed photos, but it can't see them while their row is out of the page
   rows.forEach(r => {
@@ -469,7 +488,7 @@ const officialBuild = (() => {
   const commons = [...commonSelect.options].map(o => o.value);
   const commonName = id => [...commonSelect.options].find(o => o.value === id)?.textContent || id;
 
-  // One entry per field, so "fogos" doesn't match "fogo" followed by "sm4375"
+  // Version and Android go apart because live builds learn them after loading
   const indexOf = r => [...r.dataset.index.split('|'), r.querySelector('[data-field="version"]').textContent, 'android' + r.dataset.android, 'a' + r.dataset.android].map(norm);
 
   const pending = new Set(rows.filter(r => 'live' in r.dataset && officialBuild[r.dataset.rom]));
@@ -477,16 +496,15 @@ const officialBuild = (() => {
 
   // One list per month (newest first, official builds without data last), per common tree, or a single one by name
   function draw() {
-    const words = state.q.trim().split(/\s+/).map(norm).filter(Boolean);
     const base = rows.filter(r => !pending.has(r)
-      && words.every(w => indexOf(r).some(f => f.includes(w)))
+      && searchMatches(indexOf(r), state.q)
       && ['common', 'android', 'rom'].every(k => state[k] === 'all' || r.dataset[k] === state[k]));
     types.querySelectorAll('.chip').forEach(chip => {
       const on = chip.dataset.value === state.type;
       chip.classList.toggle('active', on);
       chip.setAttribute('aria-pressed', on);
-      const count = chip.querySelector('.count') || chip.appendChild(Object.assign(document.createElement('span'), { className: 'count' }));
-      count.textContent = ' ' + base.filter(r => inType(r, chip.dataset.value)).length;
+      const badge = chip.querySelector('.count') || chip.appendChild(Object.assign(document.createElement('span'), { className: 'count' }));
+      badge.textContent = ' ' + base.filter(r => inType(r, chip.dataset.value)).length;
     });
     const byDate = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
     const byName = (a, b) => a.dataset.index.localeCompare(b.dataset.index, undefined, { numeric: true });
@@ -514,8 +532,8 @@ const officialBuild = (() => {
       list.append(r);
     });
     box.replaceChildren(out);
-    document.getElementById('builds-count').textContent = shown.length === 1 ? t('builds_count_one') : t('builds_count').replace('{n}', shown.length);
-    document.getElementById('builds-show').textContent = t('builds_show').replace('{n}', shown.length);
+    document.getElementById('builds-count').textContent = count('builds_count', shown.length);
+    document.getElementById('builds-show').textContent = count('builds_show', shown.length);
     document.getElementById('builds-empty').hidden = shown.length > 0 || pending.size > 0;
     loading.hidden = !pending.size;
     clear.hidden = !state.q;
@@ -625,7 +643,7 @@ const officialBuild = (() => {
     .then(() => { clearTimeout(late); refresh(); });
 })();
 
-// ── Latest Android version on home page cards ──────────
+// ── Latest Android version on the cards of the Devices page ──
 // A card shows the newest Android version with a published build:
 // official LineageOS (hudson build targets), official Evolution X
 // (branches listed on its website) and builds in the device file.
@@ -664,7 +682,6 @@ const officialBuild = (() => {
       const latest = Math.max(...found);
       if (!latest) return;  // nothing published yet: keep the planned version
       const v = String(latest);
-      card.dataset.search = card.dataset.search.replace(/android \d+ a\d+/, `android ${v} a${v}`);
       card.dataset.android = v;
       const el = card.querySelector('[data-field="android"]');
       if (el) el.textContent = v;
@@ -728,10 +745,10 @@ document.querySelectorAll('pre.code').forEach(pre => {
   const selected = document.getElementById('mc-selected');
   const makefile = document.querySelector('#mc-makefile code');
 
+  rows.forEach(r => { r._index = r.dataset.search.split('|').map(norm); });
   search.addEventListener('input', () => {
-    const q = search.value.trim().toLowerCase();
     let n = 0;
-    rows.forEach(r => { const ok = !q || r.dataset.search.includes(q); r.hidden = !ok; if (ok) n++; });
+    rows.forEach(r => { const ok = searchMatches(r._index, search.value); r.hidden = !ok; if (ok) n++; });
     empty.hidden = n > 0;
   });
 
@@ -814,19 +831,6 @@ document.querySelectorAll('pre.code').forEach(pre => {
   const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
   const icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>';
-  let toast, timer;
-  const notify = () => {
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.setAttribute('role', 'status');
-      document.body.appendChild(toast);
-    }
-    toast.textContent = t('link_copied');
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 1800);
-  };
   heads.forEach(h => {
     if (!h.id) {
       // A stable id: the i18n key when there is one, so it doesn't change with the language
@@ -846,7 +850,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
     btn.addEventListener('click', () => {
       history.replaceState(null, '', '#' + h.id);
       const url = location.origin + location.pathname + '#' + h.id;
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(notify, () => {});
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => showToast(t('link_copied')), () => {});
     });
     h.classList.add('has-section-link');
     h.appendChild(btn);
@@ -1094,20 +1098,6 @@ document.querySelectorAll('pre.code').forEach(pre => {
   if (!buttons.length || standalone) return;
 
   const show = on => buttons.forEach(b => { b.hidden = !on; });
-  let toast, timer;
-  const notify = key => {
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.setAttribute('role', 'status');
-      document.body.appendChild(toast);
-    }
-    toast.textContent = t(key);
-    toast.classList.add('show');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('show'), 4000);
-  };
-
   let prompt = null;
   // Chrome, Edge, Samsung Internet…: keep the browser's install prompt for the button
   window.addEventListener('beforeinstallprompt', e => {
@@ -1118,7 +1108,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
   window.addEventListener('appinstalled', () => {
     prompt = null;
     show(false);
-    notify('install_done');
+    showToast(t('install_done'), 4000);
   });
   // Safari on iPhone/iPad has no prompt: the button explains the Share menu instead
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
@@ -1132,7 +1122,7 @@ document.querySelectorAll('pre.code').forEach(pre => {
       if (outcome === 'accepted') show(false);
       prompt = null;
     } else if (ios) {
-      notify('install_ios');
+      showToast(t('install_ios'), 4000);
     }
   }));
 })();

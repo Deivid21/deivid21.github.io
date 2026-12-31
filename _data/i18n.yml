@@ -21,6 +21,7 @@ en:
   see_more: See more
   builds_undated: Other official builds
   builds_show: "Show {n} builds"
+  builds_show_one: Show 1 build
   builds_empty: No builds match your search or filters.
   nav_guides: Guides
   nav_donate: Donate
@@ -88,6 +89,7 @@ en:
   clear_filters: Clear filters
   results_count: "Showing {n} of {total} devices"
   show_results: "Show {n} devices"
+  show_results_one: Show 1 device
   no_results: No devices match your search or filters.
   active: Active
   discontinued: Discontinued
@@ -165,7 +167,8 @@ es:
   recent_builds: Builds recientes
   see_more: Ver más
   builds_undated: Otras builds oficiales
-  builds_show: "Mostrar {n} builds"
+  builds_show: "Ver {n} builds"
+  builds_show_one: Ver 1 build
   builds_empty: Ninguna build coincide con tu búsqueda o filtros.
   nav_guides: Guías
   nav_donate: Donar
@@ -233,6 +236,7 @@ es:
   clear_filters: Limpiar filtros
   results_count: "Mostrando {n} de {total} dispositivos"
   show_results: "Ver {n} dispositivos"
+  show_results_one: Ver 1 dispositivo
   no_results: Ningún dispositivo coincide con tu búsqueda o filtros.
   active: Activo
   discontinued: Descontinuado

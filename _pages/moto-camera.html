@@ -79,7 +79,7 @@ og_image: /assets/img/projects/moto-camera.webp
           {% for d in sorted %}
           {% assign onsite = site.devices | where: "codename", d.codename | first %}
           <tr data-codename="{{ d.codename }}" data-android="{{ d.android }}" data-repo="{{ d.repo }}" data-setting="{{ d.setting }}" data-name="{{ d.name }}"
-              data-search="{{ d.name | downcase }} {{ d.aka | join: ' ' | downcase }} {{ d.codename }} {{ d.repo | downcase }} android {{ d.android }} a{{ d.android }}" tabindex="0">
+              data-search="{{ d.name }} | {{ d.aka | join: ' | ' }} | {{ d.codename }} | {{ d.repo }} | android {{ d.android }} | a{{ d.android }}" tabindex="0">
             <td>
               <strong>{{ d.name }}</strong>
               {% if d.aka %}<span class="aka">{{ d.aka | join: " · " }}</span>{% endif %}
