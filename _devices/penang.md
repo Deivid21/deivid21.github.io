@@ -17,7 +17,6 @@ roms:
     # status: active      # active | discontinued
     # date: 2026-11-03
   - name: LineageOS
-    released: false
     forum: https://xdaforums.com/t/rom-17-unofficial-lineageos-24-0-for-moto-g53-5g-moto-g53j-5g-moto-g53s-5g-moto-g53y-5g-penang.4815491/
     # version: ""
     # status: active      # active | discontinued
